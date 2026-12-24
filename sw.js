@@ -1,6 +1,6 @@
 /* 영단어 암기장 4,294 서비스 워커 — 첫 접속 때 앱 파일을 모두 저장해 두고, 이후에는 인터넷 없이 실행합니다.
    index.html을 고쳐서 다시 올릴 때는 아래 CACHE 이름의 버전 숫자를 올려 주세요(예: v3.0.1). */
-const CACHE = 'vocab-4294-v3.0.0';
+const CACHE = 'vocab-4294-v3.1.0';
 const ASSETS = [
   './',
   './index.html',

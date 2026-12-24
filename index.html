@@ -820,6 +820,69 @@ html[data-theme="dark"] .print-preview-frame { background: #111827; }
 .tc-count { flex: none; font-size: 0.74rem; font-weight: 800; color: var(--muted); background: var(--surface-2); border-radius: 7px; padding: 0.08rem 0.4rem; }
 .type-check { flex-wrap: wrap; }
 @media (max-width: 520px) { .type-grid { grid-template-columns: 1fr; } }
+
+/* ===== [v3.1: 알고 있음 분리 · 애매함+모름 집중 반복] ===== */
+.mem-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.35rem; margin-bottom: 0.45rem; }
+.mem-tab { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.15rem; border: 1px solid var(--border); background: var(--surface); border-radius: 12px; padding: 0.5rem 0.2rem; font-size: 0.74rem; font-weight: 750; color: var(--muted); line-height: 1.25; text-align: center; min-width: 0; overflow-wrap: anywhere; }
+.mem-tab .mem-tab-label { display: block; max-width: 100%; }
+.mem-tab .mem-tab-cnt { font-size: 0.98rem; font-weight: 850; color: var(--text); background: var(--surface-2); border-radius: 999px; padding: 0.02rem 0.5rem; line-height: 1.35; }
+.mem-tab.active { border-color: var(--primary); background: var(--primary-weak); color: var(--primary); box-shadow: var(--shadow); }
+.mem-tab.active .mem-tab-cnt { background: var(--primary); color: var(--primary-text); }
+.mem-tab.mem-repeat.active { border-color: var(--warn); background: var(--warn-weak); color: var(--warn); }
+.mem-tab.mem-repeat.active .mem-tab-cnt { background: var(--warn); color: var(--primary-text); }
+.mem-tab.mem-known.active { border-color: var(--good); background: var(--good-weak); color: var(--good); }
+.mem-tab.mem-known.active .mem-tab-cnt { background: var(--good); color: var(--primary-text); }
+.mem-subinfo { font-size: 0.76rem; color: var(--muted); font-weight: 600; margin-bottom: 0.5rem; text-align: center; }
+.badge-mem { font-weight: 800; }
+.badge-mem-known { background: var(--good-weak); color: var(--good); border-color: color-mix(in srgb, var(--good) 35%, transparent); }
+.badge-mem-unsure { background: var(--warn-weak); color: var(--warn); border-color: color-mix(in srgb, var(--warn) 35%, transparent); }
+.badge-mem-unknown { background: var(--bad-weak); color: var(--bad); border-color: color-mix(in srgb, var(--bad) 35%, transparent); }
+.badge-mem-new { background: var(--surface-2); color: var(--muted); }
+.vitem.is-known { opacity: 0.92; background: color-mix(in srgb, var(--surface) 86%, var(--good-weak)); }
+.vitem-actions { display: flex; gap: 0.35rem; flex-wrap: wrap; margin-top: 0.45rem; }
+.vitem-actions .mini-btn { font-weight: 700; }
+.repeat-top { display: grid; gap: 0.45rem; padding: 0.65rem; border: 1px solid color-mix(in srgb, var(--warn) 38%, transparent); background: var(--warn-weak); border-radius: 13px; }
+.repeat-top .check-row { font-size: 0.82rem; font-weight: 650; color: var(--text); }
+.repeat-top .hint { color: var(--muted); }
+.fc-repeat-box { margin-top: 0.7rem; display: grid; gap: 0.45rem; padding: 0.7rem; border: 1px solid color-mix(in srgb, var(--warn) 38%, transparent); background: var(--warn-weak); border-radius: 13px; }
+.fc-repeat-title { font-size: 0.9rem; font-weight: 750; color: var(--warn); text-align: center; }
+.fc-repeat-title b { font-size: 1.15rem; }
+.fc-mode-note { font-size: 0.76rem; color: var(--muted); font-weight: 650; margin: 0.15rem 0 0.45rem; text-align: center; line-height: 1.45; }
+.mem-status-box { display: grid; gap: 0.35rem; margin-top: 0.55rem; }
+.mem-status-btns { display: flex; gap: 0.3rem; flex-wrap: wrap; }
+.mem-status-btns .btn.active { background: var(--primary-weak); border-color: var(--primary); color: var(--primary); font-weight: 800; }
+@media (max-width: 520px) { .mem-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ===== [v3.1: 일자별 학습 개수 · 대시보드 진행 현황] ===== */
+.dash-summary { background: var(--surface-2); border: 1px solid var(--border); border-radius: 13px; padding: 0.7rem 0.75rem; display: grid; gap: 0.45rem; }
+.dash-summary-top { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
+.dash-summary-title { font-size: 0.9rem; font-weight: 800; }
+.dash-summary-num { font-size: 0.95rem; font-weight: 750; }
+.dash-summary-num b { font-size: 1.35rem; font-weight: 850; color: var(--primary); }
+.dash-summary-sub { display: flex; justify-content: space-between; gap: 0.4rem; flex-wrap: wrap; font-size: 0.82rem; font-weight: 700; }
+.dash-summary-sub b { font-size: 1.05rem; color: var(--warn); }
+.mem-breakdown { display: flex; gap: 0.3rem; flex-wrap: wrap; }
+.mem-chip { display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.74rem; font-weight: 750; border-radius: 999px; padding: 0.12rem 0.5rem; border: 1px solid var(--border); background: var(--surface); }
+.mem-chip b { font-weight: 850; }
+.mem-chip.mem-known { background: var(--good-weak); color: var(--good); border-color: color-mix(in srgb, var(--good) 35%, transparent); }
+.mem-chip.mem-unsure { background: var(--warn-weak); color: var(--warn); border-color: color-mix(in srgb, var(--warn) 35%, transparent); }
+.mem-chip.mem-unknown { background: var(--bad-weak); color: var(--bad); border-color: color-mix(in srgb, var(--bad) 35%, transparent); }
+.mem-chip.mem-new { background: var(--surface); color: var(--muted); }
+.cal-cell .cal-cnt { font-size: 0.6rem; line-height: 1.05; font-weight: 850; color: var(--primary); max-width: 100%; overflow: hidden; white-space: nowrap; }
+.cal-cell.goal-met .cal-cnt { color: var(--good); }
+.cal-legend { font-size: 0.72rem; color: var(--muted); font-weight: 600; line-height: 1.45; }
+.cal-tooltip { display: grid; gap: 0.22rem; align-content: start; }
+.cal-detail-head { display: flex; align-items: center; gap: 0.35rem; flex-wrap: wrap; }
+.cal-detail-row { display: flex; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; font-size: 0.8rem; }
+.cal-detail-row > span:first-child { color: var(--muted); font-weight: 700; }
+.cal-detail-row b { font-weight: 800; }
+.cal-detail-empty { font-size: 0.8rem; color: var(--muted); }
+.cal-recent { display: grid; gap: 0.3rem; }
+.cal-recent-title { font-size: 0.8rem; font-weight: 800; color: var(--muted); }
+.cal-recent-row { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; width: 100%; border: 1px solid var(--border); background: var(--surface); border-radius: 10px; padding: 0.4rem 0.6rem; font-size: 0.82rem; font-weight: 700; color: var(--text); }
+.cal-recent-row.active { border-color: var(--primary); background: var(--primary-weak); color: var(--primary); }
+.cal-recent-row .cr-cnt { font-weight: 850; }
+@media (max-width: 420px) { .cal-cell { aspect-ratio: auto; min-height: 2.65rem; } .cal-cell .cal-cnt { font-size: 0.58rem; } }
 </style>
 </head>
 <body>
@@ -1089,7 +1152,10 @@ function defaultSettings() {
     testTypes: ['w2m', 'm2w', 'syn', 'ant', 'blank', 'conf', 'poly', 'mix'],
     testCount: 10,
     dailyGoal: 30,               /* 2단계: 일일 학습 목표 개수 (기본 30개) */
-    schemaVersion: 3             /* 3단계: 4,294어휘·반의어·8종 퀴즈 */
+    fcExcludeKnown: true,        /* v3.1: 플래시카드에서 '알고 있음'(분리 보관) 단어 자동 제외 */
+    testExcludeKnown: true,      /* v3.1: 퀴즈 출제 범위에서 '알고 있음'(분리 보관) 단어 제외 */
+    printExcludeKnown: true,     /* v3.1: A4 시험지 출제 범위에서 '알고 있음'(분리 보관) 단어 제외 */
+    schemaVersion: 4             /* v3.1: 4,294어휘 · 알고 있음(known) 분리 · 애매함+모름 집중 반복 */
   };
 }
 function defaultRecord() {
@@ -1117,6 +1183,27 @@ function toList(value) {
   if (typeof value === 'string') return value.split('|').map(function (x) { return x.trim(); }).filter(Boolean);
   return [];
 }
+/* ===== [v3.1: 암기 분류 — 미학습 / 애매함 / 모름 / 알고 있음(분리 보관)] =====
+   플래시카드 체크값(known·unsure·unknown) 이름을 그대로 상태값으로 쓰고, 학습 전 단어는 new(미학습)다.
+   저장 키(vocabAppDB_v1 / vocabApp_v1_state)와 기존 백업 JSON 구조는 그대로이며, 각 어휘에 memStatus 필드만 추가된다. */
+const MEM_STATUS_LABEL = { new: '미학습', unsure: '애매함', unknown: '모름', known: '알고 있음' };
+const MEM_STATUS_ORDER = ['new', 'unsure', 'unknown', 'known'];
+function normalizeMemStatus(v, rec) {
+  if (v === 'known' || v === 'unsure' || v === 'unknown' || v === 'new') return v;
+  /* v3.1 이전 저장본 호환: 마지막 체크값이 따로 저장돼 있지 않으므로 기존 기록에서 안전하게 이관한다.
+     - 완전 암기(mastered)·복습 완료(stage 6) → 알고 있음
+     - 오답노트(inWrongNote) → 모름
+     - 그 밖에 학습 이력이 있는 단어 → 애매함 (학습 대상에서 실수로 빠지지 않도록)
+     - 학습 이력 없음 → 미학습 */
+  if (rec.mastered || rec.stage >= 6) return 'known';
+  if (rec.inWrongNote) return 'unknown';
+  if (rec.stage > 0 || rec.lastStudied || rec.correctCount > 0 || rec.wrongCount > 0 || rec.correctStreak > 0) return 'unsure';
+  return 'new';
+}
+function memStatusOf(e) { return e && MEM_STATUS_LABEL[e.memStatus] ? e.memStatus : 'new'; }
+function isKnownEntry(e) { return !!e && (e.memStatus === 'known' || e.mastered); }   /* 알고 있음 — 분리 보관 */
+function isRepeatEntry(e) { return !!e && !e.mastered && (e.memStatus === 'unsure' || e.memStatus === 'unknown'); } /* 애매함+모름 — 집중 반복 대상 */
+function isStudyEntry(e) { return !!e && !e.mastered && e.memStatus !== 'known'; }    /* 학습 중(미완료) = 미학습+애매함+모름 */
 function normalizeEntry(raw, keepId) {
   raw = raw || {};
   const rec = normalizeRecord(raw);
@@ -1151,7 +1238,8 @@ function normalizeEntry(raw, keepId) {
     lastStudied: rec.lastStudied,
     favorite: rec.favorite,
     mastered: rec.mastered,
-    inWrongNote: rec.inWrongNote
+    inWrongNote: rec.inWrongNote,
+    memStatus: normalizeMemStatus(raw.memStatus, rec)
   };
 }
 
@@ -1365,6 +1453,7 @@ const RATING_LABEL = { known: '알고 있음', unsure: '애매함', unknown: '�
 
 function isDue(entry, today) {
   if (!entry || entry.mastered) return false;
+  if (entry.memStatus === 'known') return false;   /* v3.1: 알고 있음(분리 보관) 단어는 복습 대상에서 제외 */
   if (entry.inWrongNote) return true;
   /* 새 단어라도 '애매함' 체크로 nextReview가 잡히면 그 날부터 복습 대상 (완료 stage 6은 제외) */
   if (entry.stage < 6 && entry.nextReview && entry.nextReview <= today) return true;
@@ -1378,10 +1467,89 @@ function ensureLog(date) {
   if (!state.logs[date]) state.logs[date] = { date: date, studied: 0, correct: 0 };
   return state.logs[date];
 }
-function bumpLog(date, studiedDelta, correctDelta) {
+/* ===== [v3.1: 일자별 학습 기록 — 그날 학습·분류한 고유 단어(log.words) + 기존 학습 횟수(studied/correct) 유지] =====
+   state.logs['YYYY-MM-DD'] = { date, studied(횟수), correct(정답 횟수), words: { entryId: 'known'|'unsure'|'unknown'|'studied' } }
+   기존 저장본·백업에는 words 가 없으므로 studied(횟수)만으로도 동작하고, 있으면 고유 단어 수·분류 내역을 보여준다. */
+function normalizeLogRecord(k, l) {
+  l = l || {};
+  const rec = {
+    date: k,
+    studied: Math.max(0, parseInt(l.studied, 10) || 0),
+    correct: Math.max(0, parseInt(l.correct, 10) || 0)
+  };
+  if (l.words && typeof l.words === 'object' && !Array.isArray(l.words)) {
+    const w = {};
+    Object.keys(l.words).forEach(function (id) {
+      const v = l.words[id];
+      w[id] = (v === 'known' || v === 'unsure' || v === 'unknown') ? v : 'studied';
+    });
+    if (Object.keys(w).length) rec.words = w;
+  }
+  return rec;
+}
+function logWordMap(log) {
+  if (!log || !log.words || typeof log.words !== 'object' || Array.isArray(log.words)) return null;
+  return log.words;
+}
+function logWordCount(log) {
+  const w = logWordMap(log);
+  return w ? Object.keys(w).length : 0;
+}
+function logDayCount(log) {
+  /* 그날 학습·분류한 고유 단어 수. v3.1 이전 기록(words 없음)은 기존 학습 횟수(studied)로 대신한다. */
+  if (!log) return 0;
+  const w = logWordMap(log);
+  if (w) return Object.keys(w).length;
+  return Math.max(0, parseInt(log.studied, 10) || 0);
+}
+function logDayStatusCounts(log) {
+  const out = { known: 0, unsure: 0, unknown: 0, other: 0, total: 0 };
+  const w = logWordMap(log);
+  if (!w) return out;
+  Object.keys(w).forEach(function (id) {
+    const v = w[id];
+    if (v === 'known') out.known++;
+    else if (v === 'unsure') out.unsure++;
+    else if (v === 'unknown') out.unknown++;
+    else out.other++;
+    out.total++;
+  });
+  return out;
+}
+function touchDailyWord(date, id, status) {
+  const log = ensureLog(date);
+  if (!log.words || typeof log.words !== 'object' || Array.isArray(log.words)) log.words = {};
+  if (!id) return log;
+  const prev = log.words[id];
+  let v = 'studied';
+  if (status === 'known' || status === 'unsure' || status === 'unknown') v = status;
+  /* 같은 날 테스트(studied)가 이미 있는 분류값을 지우지 않게 유지 */
+  if (v === 'studied' && prev && prev !== 'studied') return log;
+  log.words[id] = v;
+  return log;
+}
+function studiedWordIds() {
+  /* 한 번이라도 학습·분류한 고유 단어: 현재 분류(미학습 제외) + 날짜별 기록(log.words)의 합집합 */
+  const valid = new Set(state.vocab.map(function (e) { return e.id; }));
+  const set = new Set();
+  state.vocab.forEach(function (e) { if (e.memStatus && e.memStatus !== 'new') set.add(e.id); });
+  Object.keys(state.logs).forEach(function (d) {
+    const w = logWordMap(state.logs[d]);
+    if (w) Object.keys(w).forEach(function (id) { if (valid.has(id)) set.add(id); });
+  });
+  return set;
+}
+function studyProgress() {
+  const set = studiedWordIds();
+  const total = state.vocab.length;
+  const studied = Math.min(total, set.size);
+  return { studied: studied, total: total, remaining: Math.max(0, total - studied), pct: total ? Math.round((studied / total) * 100) : 0 };
+}
+function bumpLog(date, studiedDelta, correctDelta, wordId, wordStatus) {
   const log = ensureLog(date);
   log.studied = Math.max(0, (log.studied || 0) + studiedDelta);
   log.correct = Math.max(0, (log.correct || 0) + correctDelta);
+  if (wordId) touchDailyWord(date, wordId, wordStatus || 'studied');
   return log;
 }
 function stageText(entry) {
@@ -1408,14 +1576,18 @@ function getPersistentWrongEntries() {
   return state.vocab.filter(isPersistentWrong);
 }
 function getPersistentWrongStudyEntries() {
-  return state.vocab.filter(function (e) { return !e.mastered && isPersistentWrong(e); });
+  return state.vocab.filter(function (e) { return !e.mastered && e.memStatus !== 'known' && isPersistentWrong(e); });
 }
 /* 학습(플래시카드·리스트·자동재생) 대상: 완전 암기(mastered) 제외. 복습 대상이 먼저. */
 function getStudyEntries(scope, opts) {
   opts = opts || {};
   const today = todayStr();
-  let list = state.vocab.filter(function (e) { return !e.mastered; });
-  if (scope === 'due') {
+  /* v3.1: '알고 있음'(known)으로 분리한 단어는 학습 대상에서 빠진다(분리 보관). opts.includeKnown=true 면 포함. */
+  let list = state.vocab.filter(function (e) { return !e.mastered && (opts.includeKnown || e.memStatus !== 'known'); });
+  if (scope === 'repeat') {
+    /* v3.1: 애매함+모름만 집중 반복 */
+    list = list.filter(isRepeatEntry);
+  } else if (scope === 'due') {
     list = list.filter(function (e) { return isDue(e, today); });
   } else if (scope === 'persistent') {
     /* 2단계: 고질적 오답 — 누적 오답 3회 이상 (졸업했더라도 계속 포함) */
@@ -1444,6 +1616,7 @@ function applyFlashcardRating(entry, rating) {
   const today = todayStr();
   if (rating === 'known') {
     entry.correctCount++;
+    entry.memStatus = 'known';   /* v3.1: 알고 있음 → 분리 보관(학습 중·애매함+모름 목록에서 즉시 제외) */
     if (entry.stage < 6) {
       const ns = Math.min(6, entry.stage + 1);
       entry.stage = ns;
@@ -1451,9 +1624,11 @@ function applyFlashcardRating(entry, rating) {
     }
   } else if (rating === 'unsure') {
     /* 단계 유지, nextReview 내일 */
+    entry.memStatus = 'unsure';
     entry.nextReview = addDays(today, 1);
   } else if (rating === 'unknown') {
     /* 1일 단계, 오답노트 추가, wrongCount +1, correctStreak = 0 */
+    entry.memStatus = 'unknown';
     entry.stage = 1;
     entry.nextReview = addDays(today, 1);
     entry.wrongCount++;
@@ -1461,7 +1636,7 @@ function applyFlashcardRating(entry, rating) {
     entry.correctStreak = 0;
   }
   entry.lastStudied = today;
-  bumpLog(today, 1, rating === 'known' ? 1 : 0);
+  bumpLog(today, 1, rating === 'known' ? 1 : 0, entry.id, rating);
 }
 /* 테스트 채점 적용: 오답노트 규칙 포함 */
 function applyTestResult(entry, correct) {
@@ -1483,13 +1658,13 @@ function applyTestResult(entry, correct) {
     entry.correctStreak = 0;
   }
   entry.lastStudied = today;
-  bumpLog(today, 1, correct ? 1 : 0);
+  bumpLog(today, 1, correct ? 1 : 0, entry.id, 'studied');
   return graduated;
 }
 /* ===== [화면 상태·공통 렌더링] ===== */
 const ui = {
   tab: 'home',
-  vocab: { search: '', dayFilter: 'all', statusFilter: 'all', page: 1 },
+  vocab: { search: '', dayFilter: 'all', statusFilter: 'all', memFilter: 'study', page: 1 },
   studyMode: 'flashcard',
   fcScope: 'all',
   listScope: 'all',
@@ -1576,6 +1751,7 @@ function homeHtml() {
   const wrongNote = state.vocab.filter(function (e) { return !e.mastered && e.inWrongNote; }).length;
   const completed = state.vocab.filter(function (e) { return !e.mastered && e.stage >= 6; }).length;
   const persistentCount = getPersistentWrongEntries().length;
+  const mc = memCounts();          /* v3.1: 미학습 · 애매함 · 모름 · 알고 있음(분리 보관) */
   const log = state.logs[today] || { studied: 0, correct: 0 };
   const b = backupInfo();
   let html = '';
@@ -1590,6 +1766,10 @@ function homeHtml() {
 
   html += '<div class="stats-grid">';
   html += '<div class="stat"><b>' + total + '</b><span>전체 단어</span></div>';
+  html += '<div class="stat"><b id="home-study-count">' + mc.study + '</b><span>학습 중(미완료)</span></div>';
+  html += '<div class="stat"><b id="home-repeat-count">' + mc.repeat + '</b><span>애매함+모름</span></div>';
+  html += '<div class="stat"><b id="home-known-count">' + mc.known + '</b><span>알고 있음(분리)</span></div>';
+  html += '<div class="stat"><b id="home-new-count">' + mc.new + '</b><span>미학습</span></div>';
   html += '<div class="stat"><b>' + wrongNote + '</b><span>오답노트</span></div>';
   html += '<div class="stat"><b>' + completed + '</b><span>복습 완료</span></div>';
   html += '<div class="stat"><b>' + mastered + '</b><span>완전 암기</span></div>';
@@ -1611,6 +1791,12 @@ function homeHtml() {
   html += '<button type="button" class="btn primary small" data-action="home-persistent-start">바로 복습</button></div>';
   html += '</section>';
 
+  html += '<section class="card repeat-card" id="home-repeat-card">';
+  html += '<div class="setting-row"><div><div class="setting-label">🔁 애매함+모름 집중 반복 <span class="badge badge-mem-unsure" id="home-repeat-badge">' + mc.repeat + '개</span></div>';
+  html += '<div class="setting-desc">알고 있음으로 분리한 ' + mc.known + '개는 빼고, 애매함·모름으로 남은 단어만 모아 반복합니다.</div></div>';
+  html += '<button type="button" class="btn primary small" data-action="home-repeat-start" id="home-repeat-start">바로 반복</button></div>';
+  html += '</section>';
+
   html += '<div id="dash-region">' + dashboardHtml() + '</div>';
 
   html += '<div class="quick-grid">';
@@ -1627,8 +1813,12 @@ function homeHtml() {
 /* ===== [단어장 화면] ===== */
 function getFilteredVocab() {
   const q = ui.vocab.search.trim().toLowerCase();
+  const mf = ui.vocab.memFilter || 'study';   /* v3.1: study(학습 중) | repeat(애매함+모름만) | known(알고 있음 보관) | all(전체) */
   return state.vocab.filter(function (e) {
     if (ui.vocab.dayFilter !== 'all' && e.day !== Number(ui.vocab.dayFilter)) return false;
+    if (mf === 'study' && !isStudyEntry(e)) return false;
+    if (mf === 'repeat' && !isRepeatEntry(e)) return false;
+    if (mf === 'known' && !isKnownEntry(e)) return false;
     const st = ui.vocab.statusFilter;
     if (st === 'favorite' && !e.favorite) return false;
     if (st === 'wrong' && !e.inWrongNote) return false;
@@ -1641,6 +1831,53 @@ function getFilteredVocab() {
     return true;
   });
 }
+/* ===== [v3.1: 암기 분류 탭 — 학습 중(미완료) / 애매함+모름만 집중 / 알고 있음(분리 보관) / 전체] ===== */
+function memCounts() {
+  let known = 0, unsure = 0, unknown = 0, fresh = 0;
+  state.vocab.forEach(function (e) {
+    if (e.mastered || e.memStatus === 'known') known++;
+    else if (e.memStatus === 'unsure') unsure++;
+    else if (e.memStatus === 'unknown') unknown++;
+    else fresh++;
+  });
+  return { known: known, unsure: unsure, unknown: unknown, new: fresh, study: unsure + unknown + fresh, repeat: unsure + unknown, all: state.vocab.length };
+}
+function memSubInfoText() {
+  const c = memCounts();
+  return '미학습 ' + c.new + ' · 애매함 ' + c.unsure + ' · 모름 ' + c.unknown + ' · 알고 있음(분리) ' + c.known;
+}
+function vocabMemTabsHtml() {
+  const c = memCounts();
+  const mf = ui.vocab.memFilter || 'study';
+  const tabs = [
+    ['study', '학습 중 (미완료)', c.study, '미학습+애매함+모름 — 아직 학습할 단어'],
+    ['repeat', '애매함+모름만 집중', c.repeat, '애매함·모름만 모아 반복'],
+    ['known', '알고 있음 (분리 보관)', c.known, '알고 있음으로 분리한 단어 보관함'],
+    ['all', '전체 (모두 보기)', c.all, '전체 어휘 모두 보기']
+  ];
+  let html = '<div class="mem-tabs" id="vocab-mem-tabs" role="tablist" aria-label="암기 상태별 보기">';
+  tabs.forEach(function (t) {
+    const on = mf === t[0];
+    html += '<button type="button" role="tab" class="mem-tab mem-' + t[0] + (on ? ' active' : '') + '" aria-selected="' + on + '" data-action="vocab-mem-filter" data-mem="' + t[0] + '" title="' + esc(t[3]) + '">' +
+      '<span class="mem-tab-label">' + t[1] + '</span><span class="mem-tab-cnt" data-cnt="' + t[0] + '">' + t[2] + '</span></button>';
+  });
+  html += '</div>';
+  html += '<div class="mem-subinfo" id="vocab-mem-subinfo">' + memSubInfoText() + '</div>';
+  return html;
+}
+function vocabMemActionsHtml(e) {
+  const st = memStatusOf(e);
+  let html = '<div class="vitem-actions">';
+  if (st === 'known' || e.mastered) {
+    html += '<button type="button" class="mini-btn" data-action="vocab-restore-status" data-status="unsure" data-id="' + esc(e.id) + '">↩ 애매함으로 복귀</button>';
+    html += '<button type="button" class="mini-btn" data-action="vocab-restore-status" data-status="unknown" data-id="' + esc(e.id) + '">↩ 모름으로 복귀</button>';
+    html += '<button type="button" class="mini-btn" data-action="vocab-restore-status" data-status="new" data-id="' + esc(e.id) + '">↩ 미학습으로 복귀</button>';
+  } else {
+    html += '<button type="button" class="mini-btn" data-action="vocab-mark-known" data-id="' + esc(e.id) + '">✓ 알고 있음으로 분리</button>';
+  }
+  html += '</div>';
+  return html;
+}
 const VOCAB_PAGE_SIZE = 50; /* 2,400어휘 대응: 단어장은 50개씩 페이지 단위로 렌더링 */
 function vocabHtml() {
   let html = '';
@@ -1649,6 +1886,7 @@ function vocabHtml() {
   html += '<button type="button" class="btn small" data-action="vocab-upload-open">CSV·JSON 업로드</button>';
   html += '<button type="button" class="btn small" data-action="print-open">🖨️ 시험지 인쇄</button>';
   html += '</div></section>';
+  html += '<div id="vocab-mem-region">' + vocabMemTabsHtml() + '</div>';
   html += '<p class="hint">엑셀(.xlsx)은 <strong>CSV로 저장 후 업로드</strong>해 주세요. CSV는 UTF-8과 한국어 엑셀 기본(EUC-KR) 인코딩을 모두 지원합니다.</p>';
   html += '<div class="card toolbar">';
   html += '<input id="vocab-search" class="input" type="search" placeholder="단어·뜻·메모 검색" value="' + esc(ui.vocab.search) + '" data-input="vocab-search" aria-label="단어 검색">';
@@ -1692,7 +1930,7 @@ function vocabListHtml() {
     html = '<p class="empty">조건에 맞는 단어가 없습니다.<br>검색어·필터를 바꾸거나 [＋ 단어 추가] / [CSV·JSON 업로드]를 이용해 보세요.</p>';
   } else {
     pageList.forEach(function (e) {
-      html += '<div class="vitem card' + (e.mastered ? ' is-mastered' : '') + '" data-id="' + esc(e.id) + '">';
+      html += '<div class="vitem card' + (e.mastered ? ' is-mastered' : '') + (memStatusOf(e) === 'known' ? ' is-known' : '') + '" data-id="' + esc(e.id) + '" data-mem="' + esc(memStatusOf(e)) + '">';
       html += '<div class="vitem-top">';
       html += '<button type="button" class="star-btn' + (e.favorite ? ' on' : '') + '" data-action="vocab-star" data-id="' + esc(e.id) + '" aria-label="즐겨찾기" title="즐겨찾기">' + (e.favorite ? '★' : '☆') + '</button>';
       html += '<div class="vitem-main" data-action="vocab-detail" data-id="' + esc(e.id) + '">';
@@ -1702,6 +1940,7 @@ function vocabListHtml() {
       html += '<button type="button" class="mini-btn" data-action="vocab-detail" data-id="' + esc(e.id) + '">상세</button>';
       html += '</div>';
       html += '<div class="vitem-badges">';
+      html += '<span class="badge badge-mem badge-mem-' + memStatusOf(e) + '">' + MEM_STATUS_LABEL[memStatusOf(e)] + '</span>';
       if (e.mastered) html += '<span class="badge badge-mastered">완전 암기</span>';
       if (e.inWrongNote) html += '<span class="badge badge-wrong">오답노트</span>';
       if (!e.mastered && e.stage >= 6) html += '<span class="badge badge-done">복습 완료</span>';
@@ -1710,6 +1949,7 @@ function vocabListHtml() {
       else if (e.wrongCount > 0) html += '<span class="badge">누적 오답 ' + e.wrongCount + '</span>';
       html += '</div>';
       html += sentenceBlockHtml(e, { mode: 'show', showKo: true, koToggle: false });
+      html += vocabMemActionsHtml(e);
       html += '</div>';
     });
     html += '<div class="pager vocab-pager">';
@@ -1725,6 +1965,8 @@ function renderVocabListRegion() {
   if (region) region.innerHTML = vocabListHtml();
   const count = $('#vocab-count');
   if (count) count.textContent = vocabCountText();
+  const memEl = $('#vocab-mem-region');
+  if (memEl) memEl.innerHTML = vocabMemTabsHtml();   /* v3.1: 탭별 실시간 개수 배지 갱신 */
 }
 
 /* ===== [모달] ===== */
@@ -1762,11 +2004,18 @@ function renderModal() {
       let body = '';
       body += '<div class="detail-word"><span class="v-word">' + esc(e.word) + '</span>' + (e.pos ? '<span class="pos">' + esc(e.pos) + '</span>' : '') + '</div>';
       body += '<div class="detail-badges"><span class="type-badge">' + esc(e.type) + '</span><span class="day-badge">Day ' + e.day + '</span>';
+      body += '<span class="badge badge-mem badge-mem-' + memStatusOf(e) + '" id="detail-mem-badge">' + MEM_STATUS_LABEL[memStatusOf(e)] + '</span>';
       if (e.favorite) body += '<span class="badge" style="color:#f5a623;">★ 즐겨찾기</span>';
       if (e.mastered) body += '<span class="badge badge-mastered">완전 암기</span>';
       if (e.inWrongNote) body += '<span class="badge badge-wrong">오답노트</span>';
       if (e.stage >= 6 && !e.mastered) body += '<span class="badge badge-done">복습 완료</span>';
       body += '</div>';
+      body += '<div class="mem-status-box" id="detail-mem-btns"><span class="dlabel">암기 분류 (알고 있음은 분리 보관)</span><div class="mem-status-btns">';
+      MEM_STATUS_ORDER.forEach(function (st) {
+        const on = memStatusOf(e) === st;
+        body += '<button type="button" class="btn tiny mem-set' + (on ? ' active' : '') + '" data-action="vocab-set-status" data-id="' + esc(e.id) + '" data-status="' + st + '" aria-pressed="' + on + '">' + MEM_STATUS_LABEL[st] + '</button>';
+      });
+      body += '</div></div>';
       body += sentenceBlockHtml(e, { mode: 'show', showKo: true, koToggle: true });
       body += '<dl class="detail-list">';
       body += '<div><dt>뜻</dt><dd>' + esc(e.meaning) + '</dd></div>';
@@ -2134,7 +2383,8 @@ async function applyUpload() {
         /* 내용만 덮어쓰고 기존 학습 기록·즐겨찾기·id는 유지 */
         const keep = {
           id: ex.id, stage: ex.stage, nextReview: ex.nextReview, wrongCount: ex.wrongCount, correctCount: ex.correctCount,
-          correctStreak: ex.correctStreak, lastStudied: ex.lastStudied, favorite: ex.favorite, mastered: ex.mastered, inWrongNote: ex.inWrongNote
+          correctStreak: ex.correctStreak, lastStudied: ex.lastStudied, favorite: ex.favorite, mastered: ex.mastered, inWrongNote: ex.inWrongNote,
+          memStatus: ex.memStatus
         };
         const fresh = normalizeEntry(item);
         Object.assign(ex, fresh, keep);
@@ -2267,11 +2517,7 @@ async function handleBackupFile(file) {
       ensureUniqueIds();
       state.logs = {};
       Object.keys(data.logs).forEach(function (k) {
-        state.logs[k] = {
-          date: k,
-          studied: Math.max(0, parseInt(data.logs[k].studied, 10) || 0),
-          correct: Math.max(0, parseInt(data.logs[k].correct, 10) || 0)
-        };
+        if (data.logs[k] && typeof data.logs[k] === 'object') state.logs[k] = normalizeLogRecord(k, data.logs[k]);
       });
       state.settings = Object.assign(defaultSettings(), data.settings);
       applySettings();
@@ -2373,6 +2619,7 @@ function settingsHtml() {
   html += '<div class="setting-label">도움말</div>';
   html += '<div class="head-actions"><button type="button" class="btn small" data-action="shortcuts-open">단축키 · 터치 안내</button></div>';
   html += '<details class="faq"><summary>CSV·JSON 업로드 형식이 궁금해요</summary><p>열 제목은 word, day, type, pos, meaning, polysemy, synonyms, confusables, antonyms, memo, example, exampleKo, examSentence, examSentenceKo, examSource, verified, blankWord 입니다. 목록은 | 로 구분하고, 숙어 빈칸 조각도 blankWord에서 | 로 구분합니다. 엑셀은 CSV로 저장 후 업로드하세요.</p></details>';
+  html += '<details class="faq"><summary>알고 있음 분리 · 애매함+모름 반복은 어떻게 되나요</summary><p>플래시카드에서 <b>알고 있음</b>을 누르면 그 단어는 <b>알고 있음(분리 보관)</b>으로 옮겨져 학습 중·애매함+모름 목록과 반복 세션에서 빠집니다. 단어장 상단 탭의 [알고 있음 (분리 보관)]에서 언제든 [애매함·모름·미학습]으로 되돌릴 수 있고, 단어 목록의 [✓ 알고 있음으로 분리] 버튼으로도 같은 분류를 할 수 있습니다. 플래시카드 상단의 <b>🔁 애매함+모름만 반복 시작</b> 버튼은 남은 애매함·모름만 모아 반복합니다. 퀴즈·A4 시험지에도 <b>알고 있음 제외</b>와 <b>애매함+모름만</b> 범위가 있습니다.</p></details>';
   html += '<details class="faq"><summary>SRS 복습 간격은 어떻게 되나요</summary><p>알고 있음: 1일 → 3일 → 7일 → 15일 → 30일 → 복습 완료. 애매함: 단계 유지·내일 다시. 모름: 1일 단계로 내려가고 오답노트에 추가됩니다. 테스트에서 오답노트 단어를 연속 2회 맞히면 오답노트에서 졸업합니다.</p></details>';
   html += '</section>';
 
@@ -2382,7 +2629,7 @@ function settingsHtml() {
   html += '<div><button type="button" class="btn danger small" data-action="data-reset">전체 데이터 초기화</button></div>';
   html += '</section>';
 
-  html += '<p class="hint" style="text-align:center;">9급 공무원 영단어·숙어 올인원 암기장 · 3단계 v3.0 · 4,294 어휘 · 보카 8종 퀴즈 · 단일 HTML 오프라인 앱</p>';
+  html += '<p class="hint" style="text-align:center;">9급 공무원 영단어·숙어 올인원 암기장 · v3.1 · 4,294 어휘 · 알고 있음 분리 · 애매함+모름 반복 · 단일 HTML 오프라인 앱</p>';
   return html;
 }
 
@@ -2401,7 +2648,7 @@ function dailyGoal() {
 }
 function streakInfo() {
   const today = todayStr();
-  const has = function (d) { return !!(state.logs[d] && (state.logs[d].studied || 0) > 0); };
+  const has = function (d) { const l = state.logs[d]; return !!(l && ((l.studied || 0) > 0 || logWordCount(l) > 0)); };
   const dates = Object.keys(state.logs).filter(function (d) { return parseDateStr(d) && has(d); }).sort();
   let longest = 0, run = 0, prev = null;
   dates.forEach(function (d) {
@@ -2435,16 +2682,52 @@ function addMonths(monthKey, delta) {
   const dt = new Date(Number(m[1]), Number(m[2]) - 1 + delta, 1);
   return dt.getFullYear() + '-' + pad2(dt.getMonth() + 1);
 }
+function weekdayKo(ds) {
+  const dt = parseDateStr(ds);
+  if (!dt) return '';
+  return ['일', '월', '화', '수', '목', '금', '토'][dt.getDay()];
+}
+function logHasActivity(l) { return !!(l && ((l.studied || 0) > 0 || logWordCount(l) > 0)); }
 function calendarTooltipHtml() {
+  /* v3.1: 선택한 날짜 상세 — 그날 학습한 고유 단어 수 · 알고 있음/애매함/모름 내역 · 학습 횟수 */
   const sel = ui.calSelected || todayStr();
   const log = state.logs[sel];
   const goal = dailyGoal();
-  if (log && (log.studied || 0) > 0) {
-    const rate = Math.round(((log.correct || 0) / log.studied) * 100);
-    const goalMet = log.studied >= goal;
-    return '<strong>' + esc(sel) + '</strong> · 학습 ' + log.studied + '개 · 정답 ' + (log.correct || 0) + '개 · 정답률 ' + rate + '% · ' + (goalMet ? '일일 목표 달성 ✓' : '목표 ' + goal + '개까지 ' + (goal - log.studied) + '개');
+  const cnt = logDayCount(log);
+  const wd = weekdayKo(sel);
+  let html = '<div class="cal-detail-head"><strong>' + esc(sel) + (wd ? ' (' + wd + ')' : '') + '</strong>' + (sel === todayStr() ? ' <span class="badge badge-done">오늘</span>' : '') + '</div>';
+  if (!logHasActivity(log)) {
+    html += '<div class="cal-detail-empty">학습 기록이 없습니다. 플래시카드·퀴즈·단어 분류를 하면 날짜별로 쌓입니다.</div>';
+    return html;
   }
-  return '<strong>' + esc(sel) + '</strong> · 학습 기록이 없습니다.';
+  const stc = logDayStatusCounts(log);
+  if (logWordMap(log)) {
+    html += '<div class="cal-detail-row"><span>학습한 단어</span><b id="cal-detail-words">' + cnt + '개</b></div>';
+    html += '<div class="cal-detail-row"><span>분류 내역</span><span id="cal-detail-status">알고 있음 ' + stc.known + ' · 애매함 ' + stc.unsure + ' · 모름 ' + stc.unknown + (stc.other ? ' · 퀴즈·기타 ' + stc.other : '') + '</span></div>';
+  } else {
+    html += '<div class="cal-detail-row"><span>구버전 기록</span><b id="cal-detail-words">' + cnt + '개</b><span class="goal-text">(학습 횟수 기준 · 단어별 기록 전)</span></div>';
+  }
+  const times = log.studied || 0;
+  const correct = log.correct || 0;
+  const rate = times ? Math.round((correct / times) * 100) : 0;
+  html += '<div class="cal-detail-row"><span>학습 횟수</span><span>' + times + '회 · 정답 ' + correct + '개 (정답률 ' + rate + '%)</span></div>';
+  html += '<div class="cal-detail-row"><span>일일 목표</span><span>' + (cnt >= goal ? '달성 ✓ (' + cnt + ' / ' + goal + '개)' : cnt + ' / ' + goal + '개 · ' + Math.max(0, goal - cnt) + '개 남음') + '</span></div>';
+  return html;
+}
+function recentLogRowsHtml() {
+  const dates = Object.keys(state.logs).filter(function (d) { return parseDateStr(d) && logHasActivity(state.logs[d]); }).sort().reverse().slice(0, 10);
+  let html = '<div class="cal-recent" id="cal-recent"><div class="cal-recent-title">일자별 학습 기록 (최근 10일)</div>';
+  if (!dates.length) {
+    html += '<div class="hint">아직 학습 기록이 없습니다. 플래시카드·퀴즈·단어 분류를 하면 날짜별로 쌓입니다.</div></div>';
+    return html;
+  }
+  const sel = ui.calSelected || todayStr();
+  dates.forEach(function (d) {
+    const l = state.logs[d];
+    html += '<button type="button" class="cal-recent-row' + (d === sel ? ' active' : '') + '" data-action="cal-select" data-date="' + esc(d) + '"><span class="cr-date">' + esc(d.slice(5)) + ' (' + weekdayKo(d) + ')' + (d === todayStr() ? ' · 오늘' : '') + '</span><span class="cr-cnt">' + logDayCount(l) + '개</span></button>';
+  });
+  html += '</div>';
+  return html;
 }
 function calendarHtml() {
   const today = todayStr();
@@ -2462,12 +2745,12 @@ function calendarHtml() {
     const studied = log ? (log.studied || 0) : 0;
     const correct = log ? (log.correct || 0) : 0;
     const rate = studied ? Math.round((correct / studied) * 100) : 0;
+    const cnt = logDayCount(log);
     const isToday = ds === today;
-    const goalMet = studied >= goal;
-    const cls = 'cal-cell' + (studied > 0 ? ' has-log' : '') + (goalMet ? ' goal-met' : '') + (isToday ? ' is-today' : '') + (ui.calSelected === ds ? ' is-selected' : '');
-    const mark = goalMet ? '✓' : (studied > 0 ? '·' : '');
-    const label = ds + ' 학습 ' + studied + '개' + (studied ? ' · 정답률 ' + rate + '%' : '') + (goalMet ? ' · 목표 달성' : '');
-    cells += '<button type="button" class="' + cls + '" data-action="cal-select" data-date="' + ds + '" aria-label="' + esc(label) + '" title="' + esc(label) + '"><span class="cal-day">' + d + '</span>' + (mark ? '<span class="cal-mark">' + mark + '</span>' : '') + '</button>';
+    const goalMet = cnt >= goal;
+    const cls = 'cal-cell' + (cnt > 0 ? ' has-log' : '') + (goalMet ? ' goal-met' : '') + (isToday ? ' is-today' : '') + (ui.calSelected === ds ? ' is-selected' : '');
+    const label = ds + ' 학습 ' + cnt + '개' + (studied ? ' · 횟수 ' + studied + '회 · 정답률 ' + rate + '%' : '') + (goalMet ? ' · 목표 달성' : '');
+    cells += '<button type="button" class="' + cls + '" data-action="cal-select" data-date="' + ds + '" aria-label="' + esc(label) + '" title="' + esc(label) + '"><span class="cal-day">' + d + '</span>' + (cnt > 0 ? '<span class="cal-cnt" data-date="' + ds + '">' + cnt + '</span>' : '') + '</button>';
   }
   const trail = (7 - ((startDow + daysInMonth) % 7)) % 7;
   for (let i = 0; i < trail; i++) cells += '<div class="cal-cell is-empty" aria-hidden="true"></div>';
@@ -2479,7 +2762,9 @@ function calendarHtml() {
   html += '<button type="button" class="btn tiny" data-action="cal-today">이번 달</button>';
   html += '</div>';
   html += '<div class="cal-grid" id="cal-grid" role="grid" aria-label="월간 학습 달력">' + cells + '</div>';
+  html += '<div class="cal-legend">칸 아래 숫자 = 그날 학습한 단어 수(고유) · 초록 = 일일 목표 달성 · 날짜를 누르면 아래에 상세</div>';
   html += '<div class="cal-tooltip" id="cal-tooltip" role="status">' + calendarTooltipHtml() + '</div>';
+  html += recentLogRowsHtml();
   html += '</div>';
   return html;
 }
@@ -2487,20 +2772,34 @@ function dashboardHtml() {
   const today = todayStr();
   const goal = dailyGoal();
   const log = state.logs[today] || { studied: 0, correct: 0 };
-  const studied = log.studied || 0;
-  const pct = Math.min(100, Math.round((studied / goal) * 100));
+  const studiedTimes = log.studied || 0;
+  const todayWords = logDayCount(log);
+  const pct = Math.min(100, Math.round((todayWords / goal) * 100));
   const st = streakInfo();
   const buckets = dashboardSrsBuckets();
   const total = state.vocab.length;
   const memorized = state.vocab.filter(function (e) { return e.mastered || e.stage >= 6; }).length;
   const memoRate = total ? Math.round((memorized / total) * 100) : 0;
+  const prog = studyProgress();
+  const mcd = memCounts();
   let html = '<section class="card dash-card" id="dashboard-card">';
   html += '<div class="dash-head"><strong class="dash-sub">📊 학습 대시보드</strong><span class="badge" id="dash-today-badge">' + esc(today) + '</span></div>';
+  /* v3.1: 학습한 단어 X / 전체(동적) · 남은 개수 · 현재 분류 현황 */
+  html += '<div class="dash-summary" id="dash-summary">';
+  html += '<div class="dash-summary-top"><span class="dash-summary-title">학습한 단어</span><span class="dash-summary-num"><b id="dash-studied-total">' + prog.studied + '</b> / <span id="dash-total-words">' + prog.total + '</span> <span class="goal-text">(' + prog.pct + '%)</span></span></div>';
+  html += '<div class="goal-bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + prog.total + '" aria-valuenow="' + prog.studied + '"><div id="dash-study-bar" style="width:' + prog.pct + '%"></div></div>';
+  html += '<div class="dash-summary-sub"><span>남은 단어 <b id="dash-remaining-count">' + prog.remaining + '</b>개</span><span class="goal-text">중복 제거 · 플래시카드 체크·퀴즈·분류 기준</span></div>';
+  html += '<div class="mem-breakdown" id="dash-mem-breakdown">';
+  html += '<span class="mem-chip mem-known">알고 있음(분리) <b id="dash-mem-known">' + mcd.known + '</b></span>';
+  html += '<span class="mem-chip mem-unsure">애매함 <b id="dash-mem-unsure">' + mcd.unsure + '</b></span>';
+  html += '<span class="mem-chip mem-unknown">모름 <b id="dash-mem-unknown">' + mcd.unknown + '</b></span>';
+  html += '<span class="mem-chip mem-new">미학습 <b id="dash-mem-new">' + mcd.new + '</b></span>';
+  html += '</div></div>';
   html += '<div>';
-  html += '<div class="dash-goal-row"><span>오늘 학습 <strong id="dash-today-studied">' + studied + '</strong>개 / 목표</span>';
+  html += '<div class="dash-goal-row"><span>오늘 학습 <strong id="dash-today-studied">' + todayWords + '</strong>개 <span class="goal-text" id="dash-today-times">(횟수 ' + studiedTimes + '회)</span> / 목표</span>';
   html += '<input type="number" id="dash-goal-input" class="input" min="1" max="500" step="5" value="' + goal + '" data-change="daily-goal" aria-label="일일 목표 개수">';
-  html += '<span>개</span><span class="goal-text" id="dash-goal-pct">' + pct + '% 달성' + (studied >= goal ? ' ✓' : '') + '</span></div>';
-  html += '<div class="goal-bar" style="margin-top:.4rem;" role="progressbar" aria-valuemin="0" aria-valuemax="' + goal + '" aria-valuenow="' + Math.min(studied, goal) + '"><div id="dash-goal-bar" style="width:' + pct + '%"></div></div>';
+  html += '<span>개</span><span class="goal-text" id="dash-goal-pct">' + pct + '% 달성' + (todayWords >= goal ? ' ✓' : '') + '</span></div>';
+  html += '<div class="goal-bar" style="margin-top:.4rem;" role="progressbar" aria-valuemin="0" aria-valuemax="' + goal + '" aria-valuenow="' + Math.min(todayWords, goal) + '"><div id="dash-goal-bar" style="width:' + pct + '%"></div></div>';
   html += '</div>';
   html += '<div class="streak-grid">';
   html += '<div class="streak-box"><b id="dash-streak-current">' + st.current + '</b><span>연속 학습일 (현재)</span></div>';
@@ -2694,11 +2993,14 @@ const PRINT_TYPE_LABEL = {
 };
 const PRINT_TYPE_ORDER = ['w2m', 'ko2en', 'blank', 'syn', 'ant'];
 function printDefaultOpts() {
-  return { range: 'all', type: 'w2m', count: 20, shuffle: true, answerSheet: true, includeSentence: true };
+  return { range: 'all', type: 'w2m', count: 20, shuffle: true, answerSheet: true, includeSentence: true, excludeKnown: true };
 }
 function printRangeLabel(range) {
   const r = String(range || 'all');
-  if (r === 'all') return '전체';
+  if (r === 'all') return '전체 (알고 있음 제외)';
+  if (r === 'repeat') return '애매함+모름만';
+  if (r === 'study') return '학습 중 (미완료)';
+  if (r === 'known') return '알고 있음 (분리 보관)';
   if (r === 'due') return '오늘 복습';
   if (r === 'favorite') return '즐겨찾기';
   if (r === 'wrong') return '오답노트';
@@ -2709,8 +3011,15 @@ function printRangeLabel(range) {
   return r;
 }
 function printScopePool(opts) {
+  opts = opts || {};
+  const r = String(opts.range || 'all');
+  const excludeKnown = opts.excludeKnown !== undefined ? !!opts.excludeKnown : (state.settings.printExcludeKnown !== false);
+  /* v3.1: 'known'은 분리 보관함 전체, 'repeat'는 애매함+모름만, 'study'는 학습 중(미완료)만. 그 밖의 범위는 '알고 있음 제외' 옵션을 따른다. */
+  if (r === 'known') return state.vocab.filter(function (e) { return e.memStatus === 'known'; });
   let list = state.vocab.filter(function (e) { return !e.mastered; });
-  const r = String((opts && opts.range) || 'all');
+  if (r === 'repeat') return list.filter(isRepeatEntry);
+  if (r === 'study') return list.filter(function (e) { return e.memStatus !== 'known'; });
+  if (excludeKnown) list = list.filter(function (e) { return e.memStatus !== 'known'; });
   if (r === 'due') { const t = todayStr(); list = list.filter(function (e) { return isDue(e, t); }); }
   else if (r === 'favorite') list = list.filter(function (e) { return e.favorite; });
   else if (r === 'wrong') list = list.filter(function (e) { return e.inWrongNote; });
@@ -2828,6 +3137,7 @@ function printExamModalBody(opts, sheetsHtml) {
   b += '<label class="check-row"><input type="checkbox" data-change="print-opt" data-key="shuffle"' + (opts.shuffle ? ' checked' : '') + '> 순서 섞기</label>';
   b += '<label class="check-row"><input type="checkbox" data-change="print-opt" data-key="answerSheet"' + (opts.answerSheet ? ' checked' : '') + '> 정답지 페이지 포함</label>';
   b += '<label class="check-row"><input type="checkbox" data-change="print-opt" data-key="includeSentence"' + (opts.includeSentence ? ' checked' : '') + '> 예문 함께 표기</label>';
+  b += '<label class="check-row"><input type="checkbox" data-change="print-opt" data-key="excludeKnown" id="print-exclude-known"' + (opts.excludeKnown !== false ? ' checked' : '') + '> 알고 있음 제외</label>';
   b += '</div></div>';
   b += '<div class="print-count-info" id="print-count-info">이 범위: 단어 ' + data.poolCount + '개 · 출제 가능 ' + data.eligibleCount + '개 → 실제 <strong>' + data.items.length + '문항</strong>' + (opts.answerSheet ? ' + 정답지 1쪽' : '') + '</div>';
   b += '<div class="head-actions">';
@@ -2923,6 +3233,7 @@ function migrateVocabWithDefaults() {
       if ((!cur.polysemy || !cur.polysemy.length) && d.polysemy.length) { cur.polysemy = d.polysemy.slice(); dirty = true; }
       if ((!cur.synonyms || !cur.synonyms.length) && d.synonyms.length) { cur.synonyms = d.synonyms.slice(); dirty = true; }
       if (!cur.example && d.example) { cur.example = d.example; cur.exampleKo = d.exampleKo || cur.exampleKo || ''; dirty = true; }
+      if ((cur.mastered || cur.stage >= 6) && cur.memStatus !== 'known') { cur.memStatus = 'known'; dirty = true; }
       if (!cur.blankWord && d.blankWord) { cur.blankWord = d.blankWord; dirty = true; }
       if ((cur.id !== d.id) && !used.has(d.id) && !next.some(function (x) { return x.id === d.id; })) { cur.id = d.id; dirty = true; }
       if (dirty) changed++;
@@ -2961,7 +3272,7 @@ function openMergeDefaultModal() {
   });
 }
 /* ===== [학습 탭 공통] ===== */
-let fc = { active: false, scope: 'all', entries: [], idx: 0, flipped: false, results: [], undoStack: [], done: false };
+let fc = { active: false, scope: 'all', baseScope: null, repeatOnly: false, entries: [], idx: 0, flipped: false, results: [], undoStack: [], done: false };
 let testState = { phase: 'setup', questions: [], idx: 0, answered: false, selected: null, results: [], scope: 'all', types: [], wanted: 10, maxQ: 0 };
 let swipeStart = null;
 let suppressClickUntil = 0;
@@ -3012,19 +3323,25 @@ function setDirectionToggle() {
 }
 function resetRuntimeState() {
   autoStopHard();
-  fc = { active: false, scope: 'all', entries: [], idx: 0, flipped: false, results: [], undoStack: [], done: false };
+  fc = { active: false, scope: 'all', baseScope: null, repeatOnly: false, entries: [], idx: 0, flipped: false, results: [], undoStack: [], done: false };
   testState = { phase: 'setup', questions: [], idx: 0, answered: false, selected: null, results: [], scope: 'all', types: [], wanted: 10, maxQ: 0 };
   ui.listPage = 1;
   ui.fcScope = 'all';
   ui.listScope = 'all';
   ui.autoScope = 'all';
   ui.listOrder = null;
+  ui.vocab.memFilter = 'study';
+  ui.vocab.statusFilter = 'all';
+  ui.vocab.dayFilter = 'all';
+  ui.vocab.page = 1;
 }
 
 /* ===== [플래시카드] ===== */
 function scopeSelectOptions(selected, includeAllLabel, includeDue) {
   let html = '';
-  if (includeAllLabel !== false) html += '<option value="all"' + (selected === 'all' ? ' selected' : '') + '>전체 (복습 + 새 단어)</option>';
+  const repeatTotal = getRepeatEntries('all').length;
+  if (includeAllLabel !== false) html += '<option value="all"' + (selected === 'all' ? ' selected' : '') + '>전체 (학습 중 · 알고 있음 제외)</option>';
+  html += '<option value="repeat"' + (selected === 'repeat' ? ' selected' : '') + '>🔁 애매함+모름만 (' + repeatTotal + '개)</option>';
   if (includeDue) html += '<option value="due"' + (selected === 'due' ? ' selected' : '') + '>오늘 복습 대상</option>';
   const pCount = getPersistentWrongStudyEntries().length;
   html += '<option value="persistent"' + (selected === 'persistent' ? ' selected' : '') + '>고질적 오답 (오답 3회↑, ' + pCount + '개)</option>';
@@ -3044,8 +3361,19 @@ function flashcardPanelHtml() {
   const koEn = s.direction === 'ko-en';
   const modeSel = koEn ? 'blank' : (s.flashSentenceMode || 'show');
   const dueCount = getDueEntries(todayStr()).length;
+  const scopeNow = ui.fcScope || s.fcScope || 'all';
+  const excludeKnown = s.fcExcludeKnown !== false;
+  const repeatBase = (!scopeNow || scopeNow === 'repeat') ? 'all' : scopeNow;
+  const repeatCount = getRepeatEntries(repeatBase).length;
+  const mcSetup = memCounts();
   let html = '<div class="card study-setup">';
-  html += '<p class="hint">복습 대상(오답노트 포함)이 먼저 나오고, 이어서 새 단어가 나옵니다. 완전 암기한 단어는 제외됩니다.</p>';
+  /* v3.1: 최상단 — '애매함+모름만 반복' 원클릭 버튼 + '알고 있음 제외(자동 분리)' 토글 */
+  html += '<div class="repeat-top" id="fc-repeat-top">';
+  html += '<button type="button" class="btn primary big" data-action="fc-repeat-start" id="fc-repeat-start">🔁 애매함+모름만 반복 시작 (' + repeatCount + '개)</button>';
+  html += '<label class="check-row"><input type="checkbox" data-change="fc-exclude-known" id="fc-exclude-known"' + (excludeKnown ? ' checked' : '') + '> <strong>알고 있음 제외 (자동 분리)</strong> — 분리 보관 ' + mcSetup.known + '개는 빼고 학습</label>';
+  html += '<div class="hint" id="fc-mem-summary">' + memSubInfoText() + '</div>';
+  html += '</div>';
+  html += '<p class="hint">복습 대상(오답노트 포함)이 먼저 나오고, 이어서 새 단어가 나옵니다. 완전 암기·알고 있음(분리 보관)한 단어는 제외됩니다.</p>';
   html += '<div class="setup-row"><label for="fc-scope">범위</label><select id="fc-scope" class="input" data-change="fc-scope">' + scopeSelectOptions(ui.fcScope || s.fcScope || 'all', true, true) + '</select></div>';
   html += '<div class="setup-row"><label>방향</label><button type="button" class="btn" data-action="toggle-direction">' + directionLabel() + '</button></div>';
   html += '<div class="setup-row"><label for="fc-sentence-mode">예문 표시</label><select id="fc-sentence-mode" class="input" data-change="fc-sentence-mode"' + (koEn ? ' disabled' : '') + '>';
@@ -3106,6 +3434,8 @@ function fcSessionHtml() {
   const n = fc.entries.length;
   const pct = n ? Math.round((fc.idx / n) * 100) : 0;
   let html = '<div class="fc-top"><span class="counter">' + (fc.idx + 1) + ' / ' + n + '</span><div class="progress"><div class="progress-bar" style="width:' + pct + '%"></div></div><button type="button" class="btn tiny" data-action="fc-finish">학습 끝내기</button></div>';
+  const mcSess = memCounts();
+  html += '<div class="fc-mode-note" id="fc-mode-note">' + (fc.repeatOnly ? '🔁 애매함+모름 반복 세션 · ' : '') + '알고 있음 제외 ' + (state.settings.fcExcludeKnown !== false ? 'ON' : 'OFF') + ' · 알고 있음(분리) ' + mcSess.known + '개 · 남은 애매함+모름 ' + mcSess.repeat + '개</div>';
   html += '<div class="flashcard" id="flashcard" data-action="fc-flip" data-side="' + (fc.flipped ? 'back' : 'front') + '" aria-label="플래시카드">' + (fc.flipped ? fcBackHtml(e) : fcFrontHtml(e)) + '</div>';
   html += '<div class="fc-hint">카드를 누르거나 <kbd>Space</kbd>로 뒤집기 · 좌우 스와이프/<kbd>←</kbd><kbd>→</kbd> 이동</div>';
   html += '<div class="fc-controls">';
@@ -3147,6 +3477,16 @@ function fcSummaryHtml() {
   html += '<div class="warn"><b>' + unsure + '</b><span>애매함</span></div>';
   html += '<div class="bad"><b>' + unknown + '</b><span>모름</span></div>';
   html += '</div>';
+  /* v3.1: 한 바퀴 끝난 뒤 남은 애매함+모름 개수 + 원클릭 다시 돌기 */
+  const remainRepeat = fcRepeatRemaining();
+  html += '<div class="fc-repeat-box" id="fc-repeat-box">';
+  html += '<div class="fc-repeat-title">남은 애매함+모름: <b id="fc-remain-repeat">' + remainRepeat.length + '</b>개</div>';
+  if (remainRepeat.length) {
+    html += '<button type="button" class="btn primary big" data-action="fc-repeat-remaining" id="fc-repeat-remaining">🔁 남은 애매함+모름만 다시 돌기 (' + remainRepeat.length + ')</button>';
+  } else {
+    html += '<p class="hint" style="text-align:center;">애매함·모름으로 남은 단어가 없습니다. 모두 알고 있음으로 분리됐어요!</p>';
+  }
+  html += '</div>';
   if (unknownIds.length) {
     html += '<h4>모름 단어 (' + unknownIds.length + ')</h4><ul class="summary-list">';
     unknownIds.forEach(function (id) {
@@ -3171,15 +3511,18 @@ function startFlashcard(scope, opts) {
   if (opts.ids) {
     entries = opts.ids.map(getEntry).filter(function (e) { return e && !e.mastered; });
   } else {
-    entries = getStudyEntries(scope);
+    /* v3.1: '알고 있음 제외(자동 분리)' 토글 OFF 일 때만 분리 보관 단어를 학습 세션에 포함한다 */
+    entries = getStudyEntries(scope, { includeKnown: scope !== 'repeat' && state.settings.fcExcludeKnown === false });
   }
   if (!entries.length) {
-    toast('학습할 단어가 없습니다. 단어를 추가하거나 완전 암기를 해제해 보세요.');
+    toast(scope === 'repeat' ? '애매함·모름으로 남은 단어가 없습니다. 알고 있음은 [알고 있음 (분리 보관)]에 모여 있습니다.' : '학습할 단어가 없습니다. 단어를 추가하거나 완전 암기를 해제해 보세요.');
     return false;
   }
   fc = {
     active: true,
     scope: opts.ids ? 'custom' : scope,
+    baseScope: opts.baseScope || null,
+    repeatOnly: !!opts.repeat || scope === 'repeat',
     entries: entries.map(function (e) { return e.id; }),
     idx: 0, flipped: false, results: [], undoStack: [], done: false
   };
@@ -3223,6 +3566,7 @@ function fcRate(rating) {
   if (fc.idx >= fc.entries.length) fc.done = true;
   saveState();
   renderStudyPanelOnly();
+  if (rating === 'known') toast('알고 있음 → 분리 보관: ' + entry.word + ' (반복 대상에서 제외 · Ctrl+Z로 되돌리기)');
 }
 function fcUndo() {
   if (!fc.active) return;
@@ -3262,8 +3606,37 @@ function fcRetryUnknown() {
   startFlashcard(null, { ids: ids });
 }
 function fcRestart() {
-  if (fc.scope === 'custom') startFlashcard(null, { ids: fc.entries.slice() });
+  if (fc.repeatOnly && fc.scope !== 'custom') { startRepeatFlashcard(fc.baseScope || 'all'); return; }
+  if (fc.scope === 'custom') startFlashcard(null, { ids: fc.entries.slice(), repeat: !!fc.repeatOnly, baseScope: fc.baseScope || null });
   else startFlashcard(fc.scope || 'all');
+}
+/* v3.1: 현재 세션 범위에서 '애매함+모름'으로 남아 있는(반복 대상) 단어 */
+function fcRepeatRemaining() {
+  if (!fc.active) return [];
+  if (fc.scope === 'custom') return fc.entries.map(getEntry).filter(isRepeatEntry);
+  const base = fc.baseScope || (fc.scope === 'repeat' ? 'all' : (fc.scope || 'all'));
+  return getRepeatEntries(base === 'repeat' || base === 'custom' ? 'all' : base);
+}
+/* v3.1: '애매함+모름만' 집중 반복 세션 시작 (scope: all | day:N | due | persistent | repeat) */
+function startRepeatFlashcard(scope) {
+  const base = (!scope || scope === 'repeat') ? 'all' : scope;
+  const list = getRepeatEntries(base);
+  if (!list.length) {
+    toast('애매함·모름으로 남은 단어가 없습니다. 알고 있음은 [알고 있음 (분리 보관)]에 모여 있습니다.');
+    return false;
+  }
+  return startFlashcard(null, { ids: list.map(function (e) { return e.id; }), repeat: true, baseScope: base });
+}
+function getRepeatEntries(scope) {
+  let list = state.vocab.filter(isRepeatEntry);
+  if (scope && scope !== 'all') {
+    if (scope === 'due') { const t = todayStr(); list = list.filter(function (e) { return isDue(e, t); }); }
+    else if (scope === 'persistent') list = list.filter(isPersistentWrong);
+    else if (scope === 'words') list = list.filter(function (e) { return e.type === '단어'; });
+    else if (scope === 'idioms') list = list.filter(function (e) { return e.type === '숙어'; });
+    else if (typeof scope === 'string' && scope.indexOf('day:') === 0) { const d = parseInt(scope.slice(4), 10); list = list.filter(function (e) { return e.day === d; }); }
+  }
+  return list;
 }
 function fcClose() {
   fc.active = false;
@@ -3343,7 +3716,7 @@ function listRowHtml(e, num, koEn) {
   html += '<div class="row-top"><span class="row-num">' + num + '</span>';
   html += '<div class="row-primary">' + primary + (e.pos ? '<span class="pos">' + esc(e.pos) + '</span>' : '') + '<span class="type-badge">' + esc(e.type) + '</span><span class="day-badge">Day ' + e.day + '</span></div>';
   html += '<button type="button" class="icon-btn small" data-action="speak" data-text-kind="word" data-id="' + esc(e.id) + '" title="발음" aria-label="발음">🔊</button></div>';
-  html += '<div class="row-secondary">' + secondary + (e.inWrongNote ? '<span class="badge badge-wrong">오답노트</span>' : '') + (e.mastered ? '<span class="badge badge-mastered">완전 암기</span>' : '') + '</div>';
+  html += '<div class="row-secondary">' + secondary + ((memStatusOf(e) === 'unsure' || memStatusOf(e) === 'unknown') ? '<span class="badge badge-mem badge-mem-' + memStatusOf(e) + '">' + MEM_STATUS_LABEL[memStatusOf(e)] + '</span>' : '') + (e.inWrongNote ? '<span class="badge badge-wrong">오답노트</span>' : '') + (e.mastered ? '<span class="badge badge-mastered">완전 암기</span>' : '') + '</div>';
   html += '<div class="row-sentence">' + sentenceBlockHtml(e, { mode: 'show', showKo: true, koToggle: false }) + '</div>';
   html += '</div>';
   return html;
@@ -3752,7 +4125,9 @@ const TEST_TYPE_ORDER = ['w2m', 'm2w', 'syn', 'ant', 'blank', 'conf', 'poly', 'm
 const TEST_CORE_TYPES = ['w2m', 'm2w', 'syn', 'ant', 'blank', 'conf', 'poly'];
 const TEST_COUNT_OPTIONS = [10, 20, 30, 50];
 const TEST_SCOPE_FIXED = [
-  ['all', '전체'], ['due', '오늘 복습'], ['favorite', '즐겨찾기'],
+  ['all', '전체 (알고 있음 제외 옵션 적용)'], ['repeat', '🔁 애매함+모름만 (집중 반복)'],
+  ['study', '학습 중 (미완료 — 미학습+애매함+모름)'], ['known', '알고 있음 (분리 보관)'],
+  ['due', '오늘 복습'], ['favorite', '즐겨찾기'],
   ['wrong', '오답 노트 (오답만)'], ['persistent', '고질적 오답 (오답 3회↑)'],
   ['words', '단어만'], ['idioms', '숙어만']
 ];
@@ -3790,8 +4165,15 @@ function typeCountsInPool(pool) {
   counts.mix = pool.filter(function (e) { return isTypeApplicable(e, 'mix'); }).length;
   return counts;
 }
-function testScopeEntries(scope) {
+function testScopeEntries(scope, opts) {
+  opts = opts || {};
+  const excludeKnown = opts.excludeKnown !== undefined ? !!opts.excludeKnown : (state.settings.testExcludeKnown !== false);
+  /* v3.1: 출제 범위 — 'known'은 분리 보관함 전체, 'repeat'는 애매함+모름만, 'study'는 학습 중(미완료)만 */
+  if (scope === 'known') return state.vocab.filter(function (e) { return e.memStatus === 'known'; });
   let list = state.vocab.filter(function (e) { return !e.mastered; });
+  if (scope === 'repeat') return list.filter(isRepeatEntry);
+  if (scope === 'study') return list.filter(function (e) { return e.memStatus !== 'known'; });
+  if (excludeKnown) list = list.filter(function (e) { return e.memStatus !== 'known'; });
   if (scope === 'due') {
     const t = todayStr();
     list = list.filter(function (e) { return isDue(e, t); });
@@ -3985,7 +4367,8 @@ function testSetupHtml() {
   const types = (Array.isArray(s.testTypes) ? s.testTypes : []).filter(function (t) { return TEST_TYPE_LABEL[t]; });
   const scope = s.testScope || 'all';
   const wanted = TEST_COUNT_OPTIONS.indexOf(Number(s.testCount)) !== -1 ? Number(s.testCount) : 10;
-  const pool = testScopeEntries(scope);
+  const excludeKnown = s.testExcludeKnown !== false;
+  const pool = testScopeEntries(scope, { excludeKnown: excludeKnown });
   const effective = types.indexOf('mix') !== -1 ? TEST_CORE_TYPES : types.filter(function (t) { return t !== 'mix'; });
   const eligible = pool.filter(function (e) { return effective.some(function (t) { return isTypeApplicable(e, t); }); });
   const max = eligible.length;
@@ -4002,6 +4385,7 @@ function testSetupHtml() {
     html += '<option value="' + v + '"' + (scope === v ? ' selected' : '') + '>Day ' + d + '</option>';
   });
   html += '</select></div>';
+  html += '<label class="check-row" id="test-exclude-known-row"><input type="checkbox" id="test-exclude-known" data-change="test-exclude-known"' + (excludeKnown ? ' checked' : '') + '> <strong>알고 있음 제외</strong> <span class="hint">(분리 보관한 단어는 빼고 출제)</span></label>';
   html += '<div class="test-field"><span class="f-label">유형 (여러 개 선택 가능 · 괄호는 이 범위에서 출제 가능한 어휘 수)</span><div class="type-grid">';
   TEST_TYPE_ORDER.forEach(function (t) {
     html += '<label class="type-check"><input type="checkbox" data-change="test-type" data-type="' + t + '"' + (types.indexOf(t) !== -1 ? ' checked' : '') + '> <span class="tc-label">' + TEST_TYPE_LABEL[t] + '</span><span class="tc-count">' + (counts[t] || 0) + '</span></label>';
@@ -4013,6 +4397,7 @@ function testSetupHtml() {
   });
   html += '</select></div>';
   html += '<p class="hint" id="test-availability">이 범위: 어휘 ' + pool.length + '개 · 선택한 유형으로 출제 가능한 최대 <strong>' + max + '</strong>문항. · 반의어 보유 어휘: 이 범위 <strong>' + (counts.ant || 0) + '개</strong> / 전체 ' + antTotal + '개</p>';
+  (function () { const mct = memCounts(); html += '<p class="hint" id="test-mem-info">암기 분류: 미학습 ' + mct.new + ' · 애매함 ' + mct.unsure + ' · 모름 ' + mct.unknown + ' · 알고 있음(분리) ' + mct.known + '</p>'; })();
   if (max === 0) {
     html += '<p class="notice">선택한 범위와 유형으로 출제할 수 있는 단어가 없습니다. 유형을 더 선택하거나 범위를 넓혀 주세요.</p>';
   } else if (wanted > max) {
@@ -4034,7 +4419,7 @@ function startTest(opts) {
   if (!effective.length) { toast('출제 유형을 하나 이상 선택해 주세요.'); return false; }
   let pool;
   if (opts.ids) pool = opts.ids.map(getEntry).filter(function (e) { return e && !e.mastered; });
-  else pool = testScopeEntries(scope);
+  else pool = testScopeEntries(scope, { excludeKnown: opts.excludeKnown !== undefined ? opts.excludeKnown : (s.testExcludeKnown !== false) });
   const eligible = pool.filter(function (e) { return effective.some(function (t) { return isTypeApplicable(e, t); }); });
   const maxQ = eligible.length;
   const target = Math.min(wanted, maxQ);
@@ -4247,6 +4632,11 @@ async function handleActionClick(e) {
       return;
     }
     case 'home-study-all': startFlashcard('all'); return;
+    case 'home-repeat-start': {
+      if (!getRepeatEntries('all').length) { toast('애매함·모름으로 남은 단어가 없습니다. [단어장]에서 단어를 분류해 보세요.'); return; }
+      startRepeatFlashcard('all');
+      return;
+    }
     case 'home-goto-flashcard': ui.studyMode = 'flashcard'; switchTab('study'); return;
     case 'home-goto-list': ui.studyMode = 'list'; switchTab('study'); return;
     case 'home-goto-auto': ui.studyMode = 'auto'; switchTab('study'); return;
@@ -4309,9 +4699,55 @@ async function handleActionClick(e) {
       const en = getEntry(el.dataset.id);
       if (!en) return;
       en.mastered = !en.mastered;
+      if (en.mastered) en.memStatus = 'known';
+      else if (en.memStatus === 'known') en.memStatus = 'unsure';
+      touchDailyWord(todayStr(), en.id, en.memStatus);
       saveState();
       refreshAfterVocabChange(en.id);
-      toast(en.mastered ? '완전 암기로 표시했습니다. 학습·테스트에서 제외됩니다.' : '완전 암기를 해제했습니다.');
+      toast(en.mastered ? '완전 암기로 표시했습니다. 알고 있음(분리 보관)으로 옮겨 학습·테스트에서 제외됩니다.' : '완전 암기를 해제했습니다. 애매함으로 되돌려 학습 대상에 포함합니다.');
+      return;
+    }
+    /* --- v3.1: 알고 있음 분리 · 애매함+모름 집중 반복 --- */
+    case 'vocab-mark-known': {
+      const en = getEntry(el.dataset.id);
+      if (!en) return;
+      en.memStatus = 'known';
+      touchDailyWord(todayStr(), en.id, 'known');
+      saveState();
+      refreshAfterVocabChange(en.id);
+      toast('알고 있음으로 분리했습니다: ' + en.word + ' — [알고 있음 (분리 보관)] 탭에서 되돌릴 수 있어요.');
+      return;
+    }
+    case 'vocab-restore-status': {
+      const en = getEntry(el.dataset.id);
+      if (!en) return;
+      const rst = el.dataset.status;
+      if (!MEM_STATUS_LABEL[rst]) return;
+      en.memStatus = rst;
+      if (rst !== 'known') en.mastered = false;
+      touchDailyWord(todayStr(), en.id, rst);
+      saveState();
+      refreshAfterVocabChange(en.id);
+      toast(en.word + ' → ' + MEM_STATUS_LABEL[rst] + '(으)로 되돌렸습니다. 학습 중 목록에 다시 표시됩니다.');
+      return;
+    }
+    case 'vocab-set-status': {
+      const en = getEntry(el.dataset.id);
+      if (!en) return;
+      const sst = el.dataset.status;
+      if (!MEM_STATUS_LABEL[sst]) return;
+      en.memStatus = sst;
+      if (sst !== 'known') en.mastered = false;
+      touchDailyWord(todayStr(), en.id, sst);
+      saveState();
+      refreshAfterVocabChange(en.id);
+      toast(sst === 'known' ? '알고 있음으로 분리했습니다. 학습 중·애매함+모름 목록에서 빠집니다.' : '암기 분류를 ' + MEM_STATUS_LABEL[sst] + '(으)로 바꿨습니다.');
+      return;
+    }
+    case 'vocab-mem-filter': {
+      ui.vocab.memFilter = el.dataset.mem || 'study';
+      ui.vocab.page = 1;
+      renderVocabListRegion();
       return;
     }
     case 'vocab-wrongnote-toggle': {
@@ -4363,6 +4799,14 @@ async function handleActionClick(e) {
 
     /* --- 플래시카드 --- */
     case 'fc-start': startFlashcard(ui.fcScope || state.settings.fcScope || 'all'); return;
+    case 'fc-repeat-start': startRepeatFlashcard(ui.fcScope || state.settings.fcScope || 'all'); return;
+    case 'fc-repeat-remaining': {
+      const rlist = fcRepeatRemaining();
+      if (!rlist.length) { toast('다시 돌 애매함·모름 단어가 없습니다.'); return; }
+      const rbase = fc.scope === 'custom' ? 'all' : (fc.baseScope || (fc.scope === 'repeat' ? 'all' : (fc.scope || 'all')));
+      startFlashcard(null, { ids: rlist.map(function (e) { return e.id; }), repeat: true, baseScope: rbase === 'repeat' ? 'all' : rbase });
+      return;
+    }
     case 'fc-flip': if (Date.now() < suppressClickUntil) return; fcFlip(); return;
     case 'fc-rate': fcRate(el.dataset.rating); return;
     case 'fc-prev': fcNav(-1); return;
@@ -4438,7 +4882,8 @@ function handleChange(e) {
   switch (c) {
     case 'vocab-day': ui.vocab.dayFilter = el.value; ui.vocab.page = 1; renderVocabListRegion(); break;
     case 'vocab-status': ui.vocab.statusFilter = el.value; ui.vocab.page = 1; renderVocabListRegion(); break;
-    case 'fc-scope': ui.fcScope = el.value; state.settings.fcScope = el.value; saveState(); break;
+    case 'fc-scope': ui.fcScope = el.value; state.settings.fcScope = el.value; saveState(); if (ui.tab === 'study' && ui.studyMode === 'flashcard' && !fc.active) renderStudyPanelOnly(); break;
+    case 'fc-exclude-known': state.settings.fcExcludeKnown = !!el.checked; saveState(); break;
     case 'fc-sentence-mode': state.settings.flashSentenceMode = el.value; saveState(); break;
     case 'toggle-shuffle': state.settings.shuffle = !!el.checked; ui.listOrder = null; ui.listPage = 1; saveState(); if (ui.tab === 'study') renderStudyPanelOnly(); break;
     case 'list-scope': ui.listScope = el.value; state.settings.listScope = el.value; ui.listPage = 1; saveState(); renderStudyPanelOnly(); break;
@@ -4449,6 +4894,7 @@ function handleChange(e) {
     case 'auto-repeat': state.settings.autoRepeat = parseInt(el.value, 10) || 1; saveState(); break;
     case 'auto-read-exam': state.settings.autoReadExam = !!el.checked; saveState(); break;
     case 'test-scope': state.settings.testScope = el.value; saveState(); renderTestPanelOnly(); break;
+    case 'test-exclude-known': state.settings.testExcludeKnown = !!el.checked; saveState(); renderTestPanelOnly(); break;
     case 'test-count': state.settings.testCount = parseInt(el.value, 10) || 10; saveState(); renderTestPanelOnly(); break;
     case 'test-type': {
       const t = el.dataset.type;
@@ -4643,13 +5089,7 @@ async function init() {
       if (saved.logs && typeof saved.logs === 'object' && !Array.isArray(saved.logs)) {
         Object.keys(saved.logs).forEach(function (k) {
           const l = saved.logs[k];
-          if (l && typeof l === 'object') {
-            state.logs[k] = {
-              date: k,
-              studied: Math.max(0, parseInt(l.studied, 10) || 0),
-              correct: Math.max(0, parseInt(l.correct, 10) || 0)
-            };
-          }
+          if (l && typeof l === 'object') state.logs[k] = normalizeLogRecord(k, l);
         });
       }
       state.settings = Object.assign(defaultSettings(), saved.settings || {});
@@ -4660,7 +5100,11 @@ async function init() {
       }
       if (['system', 'light', 'dark'].indexOf(state.settings.theme) === -1) state.settings.theme = 'system';
       if (state.settings.direction !== 'ko-en') state.settings.direction = 'en-ko';
-      state.settings.schemaVersion = 3;
+      /* v3.1: 알고 있음 분리·애매함+모름 반복 기본값 (기존 저장본에는 없으므로 기본 ON으로 채움) */
+      if (state.settings.fcExcludeKnown === undefined) state.settings.fcExcludeKnown = true;
+      if (state.settings.testExcludeKnown === undefined) state.settings.testExcludeKnown = true;
+      if (state.settings.printExcludeKnown === undefined) state.settings.printExcludeKnown = true;
+      state.settings.schemaVersion = 4;
       /* 3단계: 기존 저장본(2,400어휘)에 없는 신규 기본 어휘 1,894개를 학습 기록을 지키며 안전하게 병합 */
       const _mig = migrateVocabWithDefaults();
       if (_mig.added || _mig.changed) { try { await saveState(); } catch (e) {} }
@@ -4688,7 +5132,7 @@ async function init() {
 
   /* 확장 훅 및 검증용 공개 핸들 (전역) */
   window.VocabApp = {
-    version: '3.0.0-stage3',
+    version: '3.1.0-status',
     hooks: {
       /* [PWA 훅] manifest.json · sw.js 연결 지점 (2단계에서 enablePWA 내부 구현) */
       pwa: { manifestPath: 'manifest.json', serviceWorkerPath: 'sw.js', enable: enablePWAHook },
@@ -4750,6 +5194,22 @@ async function init() {
       },
       antonyms: { entries: getAntonymEntries, count: function () { return getAntonymEntries().length; } },
       print: { types: PRINT_TYPE_ORDER, labels: PRINT_TYPE_LABEL, scopePool: printScopePool, buildData: buildPrintData }
+    },
+    /* v3.1 확장 핸들: 알고 있음 분리 · 애매함+모름 집중 반복 */
+    status31: {
+      labels: MEM_STATUS_LABEL,
+      statusOf: memStatusOf,
+      isKnownEntry: isKnownEntry,
+      isRepeatEntry: isRepeatEntry,
+      isStudyEntry: isStudyEntry,
+      counts: memCounts,
+      repeatEntries: getRepeatEntries,
+      filteredVocab: getFilteredVocab,
+      startRepeat: startRepeatFlashcard,
+      fcRepeatRemaining: fcRepeatRemaining,
+      studyProgress: studyProgress,
+      dayCount: logDayCount,
+      dayStatusCounts: logDayStatusCounts
     }
   };
 
