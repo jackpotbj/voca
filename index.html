@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#2563eb">
-<meta name="description" content="9급 공무원 영단어·숙어 올인원 암기장 (v3.3) - 4,294 어휘(단어 3,758 + 숙어 536, Set 01~43 빈도순)·기출 examHits 메타데이터·★ 기출 출제 어휘 강조·43개 세트 새 단어 우선 학습 큐·보카 4지선다 8종(영↔한·동의어·반의어·예문 빈칸·혼동·다의어·랜덤 믹스)·혼동 어휘 비교·A4 시험지 인쇄·학습 대시보드·동의어/반의어 칩 원탭 체크·추가·내 동의어·반의어·학습 탭 Set 칩 그리드, 외부 요청 없이 오프라인으로 동작하는 단일 HTML 학습 앱">
+<meta name="description" content="9급 공무원 영단어·숙어 올인원 암기장 (v3.4) - 4,294 어휘(단어 3,758 + 숙어 536, Set 01~43 빈도순)·기출 examHits 메타데이터·★ 기출 출제 어휘 강조·43개 세트 새 단어 우선 학습 큐·보카 4지선다 8종(영↔한·동의어·반의어·예문 빈칸·혼동·다의어·랜덤 믹스)·혼동 어휘 비교·A4 시험지 인쇄·학습 대시보드·동의어/반의어 칩 원탭 체크(☐/☑)·내 동의어·반의어·학습 탭 Set 칩 그리드·플래시카드 뒷면 기출/모의고사 좌우 2단 패널, 외부 요청 없이 오프라인으로 동작하는 단일 HTML 학습 앱">
 <title>9급 공무원 영단어·숙어 올인원 암기장</title>
 <!--
   [PWA 훅] 3단계: http/https 배포(PWA ZIP)에서만 JS(enablePWAHook)가 manifest.json 연결·sw.js 등록을 동적으로 수행한다.
@@ -1015,6 +1015,79 @@ html[data-theme="dark"] .chip.chip-tapable.exam-answer { background: #4a3b00; co
 @media (max-width: 520px) {
   .hero-actions .btn { flex: 1 1 100%; white-space: normal; }
 }
+
+/* ===== [v3.4: 칩 체크 아이콘 ☐/☑ · 플래시카드 뒷면 좌우 2단(기출·모의고사 패널) · 넓은 화면 세션 최적화] ===== */
+.chip-tapable .chip-check { flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 1.15em; font-size: 1.06em; font-weight: 800; line-height: 1; color: var(--muted); }
+.chip-tapable[aria-pressed="true"] .chip-check { color: var(--primary); }
+.chip-tapable.chip-marked .chip-check { color: var(--bad); }
+.chip-tapable.exam-answer .chip-check { color: #7a5b00; }
+html[data-theme="dark"] .chip-tapable.exam-answer .chip-check { color: #ffe57f; }
+.chip-tapable.exam-answer[aria-pressed="true"] .chip-check { color: var(--good); }
+.chip-tapable.chip-mine .chip-check { color: var(--muted); }
+.chip-tapable.chip-mine[aria-pressed="true"] .chip-check { color: var(--primary); }
+.chip-tapable.chip-mine.exam-answer[aria-pressed="true"] .chip-check { color: var(--good); }
+
+.fc-back-grid { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.85rem; }
+.fc-back-main { min-width: 0; width: 100%; display: flex; flex-direction: column; align-items: center; }
+.fc-back-side { min-width: 0; width: 100%; display: grid; gap: 0.55rem; align-content: start; text-align: left; }
+.fc-back-side .exam-box { margin-top: 0; }
+.fc-quiz { display: grid; gap: 0.3rem; border: 1px solid var(--border); background: var(--surface-2); border-radius: 14px; padding: 0.55rem 0.6rem 0.6rem; text-align: left; }
+.fc-quiz[data-answered="1"] .fc-quiz-instruction { display: none; }
+.fc-quiz.is-exam { border-color: color-mix(in srgb, #e6c84f 55%, var(--border)); }
+.fc-quiz-head { display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; flex-wrap: wrap; }
+.fc-quiz-title { font-size: 0.86rem; font-weight: 850; color: var(--text); display: inline-flex; align-items: center; gap: 0.3rem; }
+.fc-quiz.is-exam .fc-quiz-title { color: #7a5b00; }
+html[data-theme="dark"] .fc-quiz.is-exam .fc-quiz-title { color: #ffe57f; }
+.fc-quiz-instruction { font-size: 0.78rem; font-weight: 700; color: var(--muted); line-height: 1.4; }
+.fc-quiz-prompt { font-size: 1rem; font-weight: 800; line-height: 1.4; }
+.fc-quiz-prompt .q-word { font-size: 1.22rem; font-weight: 850; line-height: 1.25; }
+.fc-quiz-prompt .q-meaning { font-size: 1.02rem; font-weight: 800; line-height: 1.35; }
+.fc-quiz-prompt .q-sub { font-size: 0.74rem; font-weight: 650; color: var(--muted); margin-top: 0.1rem; }
+.fc-quiz-prompt .sent-block { margin-top: 0; padding: 0.45rem 0.55rem; font-size: 0.86rem; }
+.fc-quiz-options { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.34rem; }
+.fc-opt { display: flex; align-items: flex-start; gap: 0.4rem; width: 100%; min-height: 38px; padding: 0.3rem 0.45rem; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); font-size: 0.82rem; font-weight: 650; line-height: 1.35; text-align: left; touch-action: manipulation; }
+.fc-opt .opt-num { flex: none; width: 1.28rem; height: 1.28rem; border-radius: 50%; background: var(--surface-2); color: var(--muted); font-size: 0.68rem; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
+.fc-opt:active { transform: scale(0.99); }
+.fc-opt.correct { background: var(--good-weak); border-color: var(--good); color: var(--good); font-weight: 800; }
+.fc-opt.correct .opt-num { background: var(--good); color: #fff; }
+.fc-opt.wrong { background: var(--bad-weak); border-color: var(--bad); color: var(--bad); font-weight: 800; }
+.fc-opt.wrong .opt-num { background: var(--bad); color: #fff; }
+.fc-quiz-feedback { display: grid; gap: 0.18rem; border-radius: 10px; padding: 0.4rem 0.5rem; font-size: 0.78rem; line-height: 1.45; }
+.fc-quiz-feedback .qf-actions { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+.fc-quiz-feedback.good { background: var(--good-weak); border: 1px solid color-mix(in srgb, var(--good) 45%, transparent); }
+.fc-quiz-feedback.bad { background: var(--bad-weak); border: 1px solid color-mix(in srgb, var(--bad) 45%, transparent); }
+.fc-quiz-feedback .qf-title { font-weight: 850; color: var(--text); }
+.fc-quiz-feedback.good .qf-title { color: var(--good); }
+.fc-quiz-feedback.bad .qf-title { color: var(--bad); }
+.fc-quiz-feedback .qf-explain { color: var(--text); font-weight: 600; }
+.fc-quiz-feedback .qf-explain .hl { font-weight: 850; }
+.fc-quiz-feedback .qf-note { color: var(--muted); font-size: 0.74rem; font-weight: 600; }
+.fc-quiz-feedback .qf-unknown { justify-self: start; color: var(--bad); border-color: color-mix(in srgb, var(--bad) 45%, transparent); background: var(--surface); font-weight: 750; }
+@media (min-width: 560px) {
+  .fc-quiz-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 900px) {
+  /* 넓은 화면(태블릿 가로·PC): 플래시카드 세션만 폭을 넓혀 뒷면을 좌우 2단으로 배치 */
+  body.fc-session .view-root { max-width: 1180px; padding-top: 0.55rem; padding-bottom: calc(var(--nav-h) + 1.3rem + var(--safe-bottom)); }
+  body.fc-session .app-header .brand-sub { display: none; }
+  body.fc-session .app-header .header-inner { max-width: 1180px; padding-top: 0.4rem; padding-bottom: 0.4rem; }
+  body.fc-session .bottom-nav-inner { max-width: 1180px; }
+  body.fc-session .section-head { display: none; }
+  body.fc-session #study-overview-region { display: none; }
+  body.fc-session #study-panel { margin-top: 0.45rem; }
+  body.fc-session .segmented.four button { flex: 1 1 0; padding-top: 0.35rem; padding-bottom: 0.35rem; }
+  body.fc-session #study-panel > * + * { margin-top: 0.28rem; }
+  body.fc-session .fc-mode-note { display: none; }
+  body.fc-session .fc-back-main .fc-meta { margin-top: 0.4rem; }
+  body.fc-session .flashcard { padding: 0.75rem 0.85rem 0.7rem; min-height: 0; }
+  body.fc-session .flashcard[data-side="front"] { max-width: 820px; margin-left: auto; margin-right: auto; }
+  body.fc-session .fc-hint { display: none; }
+  body.fc-session .fc-controls .btn { padding-top: 0.36rem; padding-bottom: 0.36rem; }
+  body.fc-session .rate-btn { flex-direction: row; gap: 0.35rem; padding: 0.5rem 0.3rem; }
+  body.fc-session .fc-tools .btn { padding-top: 0.24rem; padding-bottom: 0.24rem; }
+  .fc-back-grid { grid-template-columns: minmax(0, 52fr) minmax(0, 48fr); gap: 1rem; align-items: start; }
+  .fc-back-side { border-left: 1px solid var(--border); padding-left: 1rem; }
+}
 </style>
 </head>
 <body>
@@ -1024,7 +1097,7 @@ html[data-theme="dark"] .chip.chip-tapable.exam-answer { background: #4a3b00; co
       <span class="brand-ico" aria-hidden="true">📚</span>
       <div>
         <div class="brand-title">9급 공무원 영단어·숙어 올인원 암기장</div>
-        <div class="brand-sub">외부 요청 0 · 오프라인 · 4,294 어휘(단어 3,758 + 숙어 536 · Set 01~43 빈도순) · ★기출 출제 어휘 · 새 단어 우선 · 보카 8종 퀴즈 · 동의어·반의어 칩 추가</div>
+        <div class="brand-sub">외부 요청 0 · 오프라인 · 4,294 어휘(단어 3,758 + 숙어 536 · Set 01~43 빈도순) · ★기출 출제 어휘 · 새 단어 우선 · 보카 8종 퀴즈 · 동의어·반의어 칩 ☐/☑ · 뒷면 기출·모의고사</div>
       </div>
     </div>
     <div class="header-actions">
@@ -1486,7 +1559,8 @@ function chipHtml(word, e, rel) {
     badge = '＋';
     title = '탭하면 내 동의어·반의어에 추가하고 모름(집중 복습)으로 등록합니다.';
   }
-  return '<button type="button" class="' + cls + '" data-action="chip-tap" data-chip-word="' + esc(word) + '" data-chip-rel="' + r + '" data-src-id="' + esc(e.id) + '" aria-pressed="' + pressed + '" title="' + esc(title) + '"><span class="chip-word">' + esc(word) + '</span><span class="chip-badge">' + esc(badge) + '</span></button>';
+  const checkIcon = pressed ? '☑' : '☐';
+  return '<button type="button" class="' + cls + '" data-action="chip-tap" data-chip-word="' + esc(word) + '" data-chip-rel="' + r + '" data-src-id="' + esc(e.id) + '" aria-pressed="' + pressed + '" data-checked="' + (pressed ? 'true' : 'false') + '" title="' + esc(title) + '"><span class="chip-check" aria-hidden="true">' + checkIcon + '</span><span class="chip-word">' + esc(word) + '</span><span class="chip-badge">' + esc(badge) + '</span></button>';
 }
 function examHighlightHtml(text) { return '<span class="exam-answer" data-exam-answer="true">' + esc(text) + '</span>'; }
 function examHitsBoxHtml(e) {
@@ -2346,6 +2420,7 @@ function render() {
   else if (ui.tab === 'test') html = testHtml();
   else if (ui.tab === 'settings') html = settingsHtml();
   root.innerHTML = html;
+  syncFcSessionClass();
   renderModal();
   window.scrollTo(0, 0);
   if (ui.tab === 'study') scrollStudyRecommendedChip();
@@ -3558,6 +3633,7 @@ function settingsHtml() {
   html += '<details class="faq"><summary>CSV·JSON 업로드 형식이 궁금해요</summary><p>열 제목은 word, day, type, pos, meaning, polysemy, synonyms, confusables, antonyms, memo, example, exampleKo, examSentence, examSentenceKo, examSource, verified, blankWord 입니다. 목록은 | 로 구분하고, 숙어 빈칸 조각도 blankWord에서 | 로 구분합니다. 엑셀은 CSV로 저장 후 업로드하세요.</p></details>';
   html += '<details class="faq"><summary>v3.2 43개 세트(Set 01~43 빈도순) · 새 단어 먼저 학습 큐는 어떻게 되나요</summary><p>기존 어휘 4,294개를 <b>빈도순</b>(① 기출 출제 횟수 examHits → ② 기출 문제지 원문 등장 횟수 corpusFreq → ③ 기존 우선순위 s0001~ → g0001~)으로 정렬한 뒤 100개씩 잘라 <b>Set 01~42(각 100개) + Set 43(94개) = 43세트</b>로 나눴어요. 어휘 ID는 그대로라 학습 기록은 이어집니다. 기본 학습 큐는 <b>새 단어 먼저(1회독 우선)</b>로, 애매함·모름 단어가 남아 있어도 미학습 새 단어 → 애매함+모름 복습 → 나머지 복습 예정 순서로 나옵니다. 큐 모드는 <b>새 단어 먼저 / 애매함+모름만 / 복습 먼저</b>에서 고를 수 있고, 선택한 세트의 새 단어를 모두 보면 <b>1회독 완료! 이제 애매함·모름 N개 복습하기</b> 안내와 복습 버튼이 나타납니다. 세트는 단어장·플래시카드·리스트·자동 재생·퀴즈(4지선다 8종·스펠링 주관식)·A4 시험지에서 <b>전체 / 단일 / 다중 / 구간(예: Set 01~05)</b>으로 고릅니다.</p></details>';
   html += '<details class="faq" id="faq-exam-hits"><summary>★ 기출 출제 어휘(examHits) · 기출 정답 강조는 어떻게 확인했나요</summary><p>2022~2026년 국가직·지방직 9급 영어 공식 문제지 원문(10회 · 20문항씩)과 공식 최종정답표를 1:1 대조해 <b>어휘 문항의 정답 선지</b>를 확인한 뒤, 해당 어휘에 <b>examHits</b>(시험명·문항 번호·유형·정답 단어·메모·verified)를 기록했습니다. 확인된 어휘 <b>' + examHitEntryCount() + '개</b>가 Set 01에 모여 있고, 단어장 카드·플래시카드 뒷면·테스트 해설에 <b>★ 기출 출제 내역</b> 박스와 정답 단어 강조가 표시됩니다. 기출 이력이 없는 어휘는 examHits가 빈 배열([])이며, 확인하지 못한 연도·문항·단어는 임의로 넣지 않았습니다.</p></details>';
+  html += '<details class="faq" id="faq-fc-mini"><summary>v3.4 플래시카드 뒷면 기출·모의고사 패널 · ☐/☑ 체크 아이콘은 어떻게 쓰나요</summary><p>플래시카드 뒷면을 넓은 화면(가로 900px 이상, 태블릿 가로·PC)에서 보면 <b>왼쪽에 단어</b>(뜻·다의어·동의어/반의어 칩·예문/해석), <b>오른쪽에 기출·모의고사 패널</b>이 나란히 보여요. ★ 기출 출제 어휘는 오른쪽 위에 <b>★ 기출 출제 내역</b>이 먼저 나오고, 그 아래에 <b>[유형] 실전 연습 문제</b>(기출 유형에 맞춘 4지선다 1문항)가 붙어요. 일반 어휘는 <b>📝 모의고사 미니 문제</b> 1문항이 자동으로 나와요. 보기를 누르면 카드는 뒤집히지 않고 바로 <b>정답(초록)/오답(빨강) + 한 줄 해설</b>이 표시되며, 틀리면 <b>모름으로 체크하고 다음 ▶</b> 버튼으로 집중 복습에 담을 수 있어요. <b>🔄 다른 문제</b>를 누르면 유형이나 보기 순서가 바뀌어요. 좁은 화면(세로 폰)에서는 단어 아래로 1단으로 쌓여서 보여요. 동의어·반의어 칩 맨 앞의 <b>☐</b>는 아직 체크 전, <b>☑</b>는 체크됨(모름 등록 또는 내 동의어·반의어 추가)을 뜻해요.</p></details>';
   html += '<details class="faq" id="faq-chip-mine"><summary>v3.3 동의어·반의어 칩 체크/추가 · 내 동의어·반의어는 어떻게 쓰나요</summary><p>단어장 카드·단어 상세·플래시카드 뒷면·테스트 해설에 보이는 <b>동의어·반의어 칩을 한 번 탭</b>하면 동의어/반의어를 몰라도 바로 체크할 수 있어요. <b>이미 4,294개 목록에 있는 단어</b>는 <b>모름(집중 복습)</b>으로 등록되고(알고 있음 분리 보관 중이면 해제), 칩에 <b>✓ 모름 등록</b>이 표시돼요. 다시 탭하면 이전 상태로 되돌아갑니다. <b>목록에 없는 단어</b>는 <b>내 동의어·반의어</b>로 추가되고 뜻이 자동으로 "[동의어] 표제어 뜻"처럼 들어가요(단어장 [내 동의어·반의어]에서 <b>뜻 수정·삭제</b> 가능, 다시 탭하면 추가 취소). 학습·테스트·A4 시험지의 세트 선택기에서 <b>내 동의어·반의어만</b> 또는 <b>포함</b>을 고를 수 있고, 홈 대시보드에는 <b>내 동의어·반의어 +N개</b>가 함께 표시돼요. 학습 탭 상단의 <b>Set 01~43 칩 그리드</b>에서는 <b>✓ 완료 · 최근 학습 · ▶ 여기 차례</b> 배지로 지금 어디를 해야 하는지 한눈에 보고, <b>▶ Set XX 이어서 시작</b>으로 바로 이어서 학습할 수 있어요.</p></details>';
   html += '<details class="faq"><summary>알고 있음 분리 · 애매함+모름 반복은 어떻게 되나요</summary><p>플래시카드에서 <b>알고 있음</b>을 누르면 그 단어는 <b>알고 있음(분리 보관)</b>으로 옮겨져 학습 중·애매함+모름 목록과 반복 세션에서 빠집니다. 단어장 상단 탭의 [알고 있음 (분리 보관)]에서 언제든 [애매함·모름·미학습]으로 되돌릴 수 있고, 단어 목록의 [✓ 알고 있음으로 분리] 버튼으로도 같은 분류를 할 수 있습니다. 플래시카드 상단의 <b>🔁 애매함+모름만 반복 시작</b> 버튼은 남은 애매함·모름만 모아 반복합니다. 퀴즈·A4 시험지에도 <b>알고 있음 제외</b>와 <b>애매함+모름만</b> 범위가 있습니다.</p></details>';
   html += '<details class="faq"><summary>SRS 복습 간격은 어떻게 되나요</summary><p>알고 있음: 1일 → 3일 → 7일 → 15일 → 30일 → 복습 완료. 애매함: 단계 유지·내일 다시. 모름: 1일 단계로 내려가고 오답노트에 추가됩니다. 테스트에서 오답노트 단어를 연속 2회 맞히면 오답노트에서 졸업합니다.</p></details>';
@@ -3569,7 +3645,7 @@ function settingsHtml() {
   html += '<div><button type="button" class="btn danger small" data-action="data-reset">전체 데이터 초기화</button></div>';
   html += '</section>';
 
-  html += '<p class="hint" style="text-align:center;">9급 공무원 영단어·숙어 올인원 암기장 · v3.3 · 4,294 어휘 · Set 01~43 빈도순 · 기출 examHits · 새 단어 우선 학습 큐 · 동의어·반의어 칩 체크/추가 · 내 동의어·반의어 · 학습 탭 세트 칩 · 단일 HTML 오프라인 앱</p>';
+  html += '<p class="hint" style="text-align:center;">9급 공무원 영단어·숙어 올인원 암기장 · v3.4 · 4,294 어휘 · Set 01~43 빈도순 · 기출 examHits · 새 단어 우선 학습 큐 · 동의어·반의어 칩 ☐/☑ 체크 · 내 동의어·반의어 · 학습 탭 세트 칩 · 뒷면 기출·모의고사 패널 · 단일 HTML 오프라인 앱</p>';
   return html;
 }
 
@@ -4229,6 +4305,8 @@ function openMergeDefaultModal() {
 }
 /* ===== [학습 탭 공통] ===== */
 let fc = { active: false, scope: 'all', baseScope: null, setArr: null, queueMode: 'new_first', onlyNew: false, repeatOnly: false, entries: [], idx: 0, flipped: false, results: [], undoStack: [], done: false };
+/* v3.4: 플래시카드 뒷면 미니 문제 상태 (현재 카드·variant·생성 문제·채점 여부) */
+let fcMini = { entryId: '', variant: 0, key: '', q: null, answered: false, selected: null };
 let testState = { phase: 'setup', questions: [], idx: 0, answered: false, selected: null, typed: null, results: [], scope: 'all', setArr: null, queueMode: 'new_first', format: 'mcq', types: [], wanted: 10, maxQ: 0 };
 let swipeStart = null;
 let suppressClickUntil = 0;
@@ -4326,6 +4404,7 @@ function renderStudyPanelOnly() {
   }
   const el = $('#study-panel');
   if (el) el.innerHTML = studyPanelHtml();
+  syncFcSessionClass();
 }
 function setStudyMode(mode) {
   if (ui.studyMode === 'auto' && mode !== 'auto') autoStopHard();
@@ -4346,6 +4425,7 @@ function setDirectionToggle() {
 function resetRuntimeState() {
   autoStopHard();
   fc = { active: false, scope: 'all', baseScope: null, setArr: null, queueMode: 'new_first', onlyNew: false, repeatOnly: false, entries: [], idx: 0, flipped: false, results: [], undoStack: [], done: false };
+  fcMiniReset();
   testState = { phase: 'setup', questions: [], idx: 0, answered: false, selected: null, typed: null, results: [], scope: 'all', setArr: null, queueMode: 'new_first', format: 'mcq', types: [], wanted: 10, maxQ: 0 };
   ui.listPage = 1;
   ui.fcScope = 'all';
@@ -4456,27 +4536,277 @@ function fcFrontHtml(e) {
 }
 function fcBackHtml(e) {
   const koEn = state.settings.direction === 'ko-en';
-  let html = '<div class="fc-badges"><span class="type-badge">' + esc(e.type) + '</span><span class="day-badge"' + (isMineEntry(e) ? ' data-mine-badge="true"' : '') + '>' + esc(entrySetLabel(e)) + '</span><span class="dir-badge">' + (koEn ? '뜻 → 단어' : '단어 → 뜻') + '</span></div>';
+  let left = '<div class="fc-back-main">';
+  left += '<div class="fc-badges"><span class="type-badge">' + esc(e.type) + '</span><span class="day-badge"' + (isMineEntry(e) ? ' data-mine-badge="true"' : '') + '>' + esc(entrySetLabel(e)) + '</span><span class="dir-badge">' + (koEn ? '뜻 → 단어' : '단어 → 뜻') + '</span></div>';
   if (koEn) {
-    html += '<div class="fc-main small is-ko">' + esc(e.meaning) + '</div>';
-    html += '<div class="fc-answer">' + esc(e.word) + (e.pos ? ' <span class="pos">' + esc(e.pos) + '</span>' : '') + '</div>';
+    left += '<div class="fc-main small is-ko">' + esc(e.meaning) + '</div>';
+    left += '<div class="fc-answer">' + esc(e.word) + (e.pos ? ' <span class="pos">' + esc(e.pos) + '</span>' : '') + '</div>';
   } else {
-    html += '<div class="fc-answer">' + esc(e.word) + (e.pos ? ' <span class="pos">' + esc(e.pos) + '</span>' : '') + '</div>';
-    html += '<div class="fc-main small is-ko">' + esc(e.meaning) + '</div>';
+    left += '<div class="fc-answer">' + esc(e.word) + (e.pos ? ' <span class="pos">' + esc(e.pos) + '</span>' : '') + '</div>';
+    left += '<div class="fc-main small is-ko">' + esc(e.meaning) + '</div>';
   }
-  html += '<div class="fc-details">';
-  if (e.polysemy.length) html += '<div class="drow"><span class="dlabel">다의어</span><span>' + e.polysemy.map(esc).join(' · ') + '</span></div>';
-  if (e.synonyms.length) html += '<div class="drow"><span class="dlabel">동의어</span><span class="chip-list">' + e.synonyms.map(function (x) { return chipHtml(x, e, 'syn'); }).join('') + '</span></div>';
-  if (e.antonyms && e.antonyms.length) html += '<div class="drow"><span class="dlabel">반의어</span><span class="chip-list">' + e.antonyms.map(function (x) { return chipHtml(x, e, 'ant'); }).join('') + '</span></div>';
-  if (e.confusables.length) html += '<div class="drow"><span class="dlabel">혼동어휘</span><span>' + e.confusables.map(esc).join(' · ') + '</span></div>';
+  left += '<div class="fc-details">';
+  if (e.polysemy.length) left += '<div class="drow"><span class="dlabel">다의어</span><span>' + e.polysemy.map(esc).join(' · ') + '</span></div>';
+  if (e.synonyms.length) left += '<div class="drow"><span class="dlabel">동의어</span><span class="chip-list">' + e.synonyms.map(function (x) { return chipHtml(x, e, 'syn'); }).join('') + '</span></div>';
+  if (e.antonyms && e.antonyms.length) left += '<div class="drow"><span class="dlabel">반의어</span><span class="chip-list">' + e.antonyms.map(function (x) { return chipHtml(x, e, 'ant'); }).join('') + '</span></div>';
+  if (e.confusables.length) left += '<div class="drow"><span class="dlabel">혼동어휘</span><span>' + e.confusables.map(esc).join(' · ') + '</span></div>';
+  left += '</div>';
+  /* 왼쪽 칸: 문장 + 해석(토글) + 출처 + 뜻·다의어·동의어·혼동어휘·메모 */
+  left += sentenceBlockHtml(e, { mode: 'show', showKo: true, koToggle: true });
+  if (e.memo) left += '<div class="memo-box"><span class="dlabel">메모</span> ' + esc(e.memo) + '</div>';
+  left += '<div class="fc-meta">' + esc(stageText(e)) + ' · 누적 오답 ' + e.wrongCount + (e.nextReview ? ' · 다음 복습 ' + esc(e.nextReview) : '') + (e.inWrongNote ? ' · 오답노트' : '') + '</div>';
+  left += '</div>';
+  /* v3.4: 오른쪽 칸 — ★ 기출 출제 내역 + 기출/모의고사 미니 문제 (좁은 화면에서는 아래로 1단 스택) */
+  let side = '<aside class="fc-back-side" id="fc-back-side" aria-label="기출·모의고사 패널">';
+  side += examHitsBoxHtml(e);
+  side += fcMiniPanelHtml(e);
+  side += '</aside>';
+  return '<div class="fc-back-grid" id="fc-back-grid">' + left + side + '</div>';
+}
+
+/* ===== [v3.4: 플래시카드 뒷면 — 기출·모의고사 미니 문제 패널] =====
+   - 뒷면 오른쪽 칸(넓은 화면 >=900px 좌우 2단, 좁은 화면 1단 스택)에 ★ 기출 출제 내역 + 미니 문제 1문항.
+   - 기출 출제 어휘: examHits.kind와 맞는 유형을 첫 문제로 [유형] 실전 연습 문제.
+     (실제 기출 원문 발문·선지는 이 파일 데이터에 없으므로 추측으로 만들지 않고, 유형에 맞춘 연습 문제를 낸다.)
+   - 일반 어휘: 📝 모의고사 미니 문제 (동의어/반의어/뜻/예문 빈칸 중 데이터가 있는 유형).
+   - 같은 카드·같은 variant에서는 시드 기반 결정적 생성으로 늘 같은 문제 → 칩 탭 등 리렌더 때 깜빡이지 않음.
+     [다른 문제] 버튼으로 유형 전환·보기 순서 재생성. */
+const FC_MINI_TYPE_LABEL = { syn: '동의어', ant: '반의어', w2m: '뜻', blank: '빈칸' };
+const _fcMiniCandCache = {};
+function fcMiniReset() { fcMini = { entryId: '', variant: 0, key: '', q: null, answered: false, selected: null }; }
+function syncFcSessionClass() {
+  const on = ui.tab === 'study' && ui.studyMode === 'flashcard' && fc.active && !fc.done;
+  const b = document.body;
+  if (!b) return;
+  b.classList.toggle('fc-session', !!on);
+  b.classList.toggle('fc-flipped', !!(on && fc.flipped));
+}
+function fcMiniHash(str) {
+  let h = 2166136261 >>> 0;
+  const s = String(str);
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+  return h >>> 0;
+}
+function fcMiniRng(seed) {
+  let a = seed >>> 0;
+  return function () {
+    a = (a + 0x6D2B79F5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function fcMiniShuffle(arr, rng) {
+  const out = arr.slice();
+  for (let i = out.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); const tmp = out[i]; out[i] = out[j]; out[j] = tmp; }
+  return out;
+}
+function fcMiniExamKindToType(kind) {
+  if (kind === '동의어') return 'syn';
+  if (kind === '반의어') return 'ant';
+  if (kind === '예문 빈칸') return 'blank';
+  if (kind === '숙어·구동사') return 'blank';
+  if (kind === '뜻(문맥)') return 'w2m';
+  return '';
+}
+function fcMiniTypesOf(e) {
+  const hits = examHitsOf(e);
+  const out = [];
+  if (hits.length) { const t = fcMiniExamKindToType(hits[0].kind); if (t && isTypeApplicable(e, t)) out.push(t); }
+  ['syn', 'ant', 'blank', 'w2m'].forEach(function (t) { if (out.indexOf(t) === -1 && isTypeApplicable(e, t)) out.push(t); });
+  return out;
+}
+function fcMiniCandidatePools(entry, field) {
+  const ck = entry.id + '|' + field;
+  if (_fcMiniCandCache[ck]) return _fcMiniCandCache[ck];
+  const pos = [], rest = [];
+  for (let i = 0; i < state.vocab.length; i++) {
+    const x = state.vocab[i];
+    if (!x || x.id === entry.id || isMineEntry(x) || x.type !== entry.type) continue;
+    const vals = optionValues(x, field);
+    for (let v = 0; v < vals.length; v++) {
+      const s = String(vals[v] == null ? '' : vals[v]).trim();
+      if (!s) continue;
+      (x.pos === entry.pos ? pos : rest).push(s);
+    }
+  }
+  _fcMiniCandCache[ck] = { pos: pos, rest: rest };
+  return _fcMiniCandCache[ck];
+}
+function fcMiniPickDistractors(entry, field, need, seen, rng) {
+  const out = [];
+  if (need <= 0) return out;
+  const pools = fcMiniCandidatePools(entry, field);
+  const passes = [pools.pos, pools.rest];
+  for (let p = 0; p < passes.length && out.length < need; p++) {
+    const arr = passes[p].slice();
+    let guard = 0;
+    while (out.length < need && arr.length && guard < 200) {
+      guard++;
+      const idx = Math.floor(rng() * arr.length);
+      const s = arr.splice(idx, 1)[0];
+      const k = String(s).toLowerCase();
+      if (seen[k]) continue;
+      seen[k] = true; out.push(s);
+    }
+  }
+  return out;
+}
+function fcMiniBuildQuestionOfType(e, type, rng, variant) {
+  const hits = examHitsOf(e);
+  const isExam = hits.length > 0;
+  const sub = [e.pos, e.type].filter(Boolean).join(' · ');
+  const wordPrompt = '<div class="q-word">' + esc(e.word) + '</div>' + (sub ? '<div class="q-sub">' + esc(sub) + '</div>' : '');
+  const meaningPrompt = '<div class="q-meaning">' + esc(e.meaning) + '</div>' + (sub ? '<div class="q-sub">' + esc(sub) + '</div>' : '');
+  let correct, ds, options, instruction, promptHtml, promptText, explain;
+  const seen = {};
+  if (type === 'syn') {
+    if (!e.synonyms.length) return null;
+    correct = e.synonyms[Math.floor(rng() * e.synonyms.length)];
+    seen[String(correct).toLowerCase()] = true; seen[normWord(e.word)] = true;
+    e.synonyms.forEach(function (s) { seen[String(s).toLowerCase()] = true; });
+    (e.antonyms || []).forEach(function (s) { seen[String(s).toLowerCase()] = true; });
+    ds = fcMiniPickDistractors(e, 'synonym', 3, seen, rng);
+    if (ds.length < 3) ds = ds.concat(fcMiniPickDistractors(e, 'word', 3 - ds.length, seen, rng));
+    if (!ds.length) return null;
+    options = fcMiniShuffle([correct].concat(ds), rng);
+    instruction = '제시된 단어와 의미가 가장 가까운 동의어를 고르세요.';
+    promptHtml = wordPrompt; promptText = e.word;
+    explain = '<b>' + esc(e.word) + '</b> = ' + esc(e.meaning) + ' · 동의어 ' + esc(e.synonyms.join(', '));
+  } else if (type === 'ant') {
+    if (!e.antonyms || !e.antonyms.length) return null;
+    correct = e.antonyms[Math.floor(rng() * e.antonyms.length)];
+    seen[String(correct).toLowerCase()] = true; seen[normWord(e.word)] = true;
+    e.antonyms.forEach(function (s) { seen[String(s).toLowerCase()] = true; });
+    e.synonyms.forEach(function (s) { seen[String(s).toLowerCase()] = true; });
+    ds = fcMiniPickDistractors(e, 'word', 3, seen, rng);
+    if (!ds.length) return null;
+    options = fcMiniShuffle([correct].concat(ds), rng);
+    instruction = '제시된 단어와 의미가 반대되는 반의어를 고르세요.';
+    promptHtml = wordPrompt; promptText = e.word;
+    explain = '<b>' + esc(e.word) + '</b>의 반의어: ' + esc(e.antonyms.join(', ')) + ' · 뜻: ' + esc(e.meaning);
+  } else if (type === 'w2m') {
+    if (!e.word || !e.meaning) return null;
+    correct = e.meaning;
+    seen[String(correct).toLowerCase()] = true; seen[normWord(e.word)] = true;
+    (e.polysemy || []).forEach(function (p) { seen[String(p).toLowerCase()] = true; });
+    ds = fcMiniPickDistractors(e, 'meaning', 3, seen, rng);
+    if (!ds.length) return null;
+    options = fcMiniShuffle([correct].concat(ds), rng);
+    instruction = '다음 단어의 뜻으로 알맞은 것은?';
+    promptHtml = wordPrompt; promptText = e.word;
+    explain = '<b>' + esc(e.word) + '</b>' + (e.pos ? ' (' + esc(e.pos) + ')' : '') + ': ' + esc(e.meaning) + ((e.polysemy || []).length > 1 ? ' · 다의어 ' + esc(e.polysemy.join(' / ')) : '');
+  } else if (type === 'blank') {
+    const info = buildBlankInfo(e);
+    if (!info) return null;
+    correct = e.word;
+    seen[normWord(correct)] = true;
+    ds = fcMiniPickDistractors(e, 'word', 3, seen, rng);
+    if (!ds.length) return null;
+    options = fcMiniShuffle([correct].concat(ds), rng);
+    instruction = '빈칸에 들어갈 말로 알맞은 것은?';
+    const label = info.isExam ? '<span class="sent-label label-exam">[기출]</span>' : '<span class="sent-label label-example">[예문]</span>';
+    promptHtml = '<div class="sent-block ' + (info.isExam ? 'is-exam' : 'is-example') + '"><div class="sent-head">' + label + '</div><p class="sent-text">' + info.html + '</p></div>';
+    promptText = info.sentence;
+    const sent = getSentence(e);
+    explain = '<b>' + esc(e.word) + '</b> = ' + esc(e.meaning) + (sent ? '<br>' + sentenceHtml(sent.text, e, 'show') + (sent.ko ? ' — ' + esc(sent.ko) : '') : '');
+  } else {
+    return null;
+  }
+  return {
+    entryId: e.id, type: type, variant: variant, isExam: isExam, examKind: isExam ? hits[0].kind : '',
+    title: isExam ? ('[' + FC_MINI_TYPE_LABEL[type] + '] 실전 연습 문제') : '📝 모의고사 미니 문제',
+    typeLabel: FC_MINI_TYPE_LABEL[type],
+    instruction: instruction, promptHtml: promptHtml, promptText: promptText,
+    options: options, correctIndex: options.indexOf(correct), correctText: correct, explainHtml: explain
+  };
+}
+function buildFcMiniQuestion(e, variant) {
+  if (!e) return null;
+  const types = fcMiniTypesOf(e);
+  for (let attempt = 0; attempt < types.length; attempt++) {
+    const pos = (variant + attempt) % types.length;
+    const round = Math.floor((variant + attempt) / types.length);
+    const type = types[pos];
+    const rng = fcMiniRng(fcMiniHash(e.id + '|' + type + '|' + round));
+    const q = fcMiniBuildQuestionOfType(e, type, rng, variant);
+    if (q) return q;
+  }
+  return null;
+}
+function fcMiniEnsure(e) {
+  if (!e) return fcMini;
+  if (fcMini.entryId !== e.id) { fcMiniReset(); fcMini.entryId = e.id; }
+  const key = e.id + '|' + fcMini.variant;
+  if (fcMini.key !== key) {
+    fcMini.q = buildFcMiniQuestion(e, fcMini.variant);
+    fcMini.key = key;
+    fcMini.answered = false;
+    fcMini.selected = null;
+  }
+  return fcMini;
+}
+function fcMiniPanelHtml(e) {
+  const st = fcMiniEnsure(e);
+  const q = st.q;
+  if (!q) return '';
+  const isExam = q.isExam;
+  const answered = !!st.answered;
+  const selected = st.selected;
+  const rated = fc.results.some(function (r) { return r.id === e.id; });
+  let html = '<section class="fc-quiz' + (isExam ? ' is-exam' : '') + '" id="fc-quiz" data-qtype="' + q.type + '" data-variant="' + st.variant + '" data-exam="' + (isExam ? '1' : '0') + '" data-exam-kind="' + esc(q.examKind || '') + '" data-answered="' + (answered ? '1' : '0') + '" aria-label="' + (isExam ? '실전 연습 문제' : '모의고사 미니 문제') + '">';
+  html += '<div class="fc-quiz-head"><span class="fc-quiz-title" id="fc-quiz-title">' + esc(q.title) + '</span><button type="button" class="btn tiny fc-quiz-next" data-action="fc-mini-next" id="fc-mini-next" title="다른 유형·보기 순서로 바꿉니다">🔄 다른 문제</button></div>';
+  html += '<div class="fc-quiz-instruction" id="fc-quiz-instruction">' + esc(q.instruction) + '</div>';
+  html += '<div class="fc-quiz-prompt" id="fc-quiz-prompt">' + q.promptHtml + '</div>';
+  html += '<div class="fc-quiz-options" id="fc-quiz-options" role="group" aria-label="보기">';
+  q.options.forEach(function (opt, i) {
+    let cls = 'fc-opt';
+    if (answered) { if (i === q.correctIndex) cls += ' correct'; else if (i === selected) cls += ' wrong'; }
+    html += '<button type="button" class="' + cls + '" data-action="fc-mini-answer" data-index="' + i + '"' + (answered ? ' disabled' : '') + '><span class="opt-num">' + (i + 1) + '</span><span class="opt-text">' + esc(opt) + '</span></button>';
+  });
   html += '</div>';
-  /* 뒷면: 문장 + 해석(토글) + 출처 + 뜻·다의어·동의어·혼동어휘·메모 */
-  html += sentenceBlockHtml(e, { mode: 'show', showKo: true, koToggle: true });
-  html += examHitsBoxHtml(e);
-  if (e.memo) html += '<div class="memo-box"><span class="dlabel">메모</span> ' + esc(e.memo) + '</div>';
-  html += '<div class="fc-meta">' + esc(stageText(e)) + ' · 누적 오답 ' + e.wrongCount + (e.nextReview ? ' · 다음 복습 ' + esc(e.nextReview) : '') + (e.inWrongNote ? ' · 오답노트' : '') + '</div>';
+  if (answered) {
+    const ok = selected === q.correctIndex;
+    html += '<div class="fc-quiz-feedback ' + (ok ? 'good' : 'bad') + '" id="fc-quiz-feedback" role="status">';
+    html += '<div class="qf-title" id="fc-quiz-verdict">' + (ok ? '⭕ 정답!' : '❌ 오답 — 정답: ' + esc(q.correctText)) + '</div>';
+    html += '<div class="qf-explain" id="fc-quiz-explain">' + q.explainHtml + '</div>';
+    if (!ok && !rated) html += '<div class="qf-actions" id="fc-quiz-unknown-note"><span class="qf-note">집중 복습(오답노트)에 담기 →</span><button type="button" class="btn tiny qf-unknown" data-action="fc-mini-unknown" id="fc-mini-unknown">모름으로 체크하고 다음 ▶</button></div>';
+    else if (!ok && rated) html += '<div class="qf-note" id="fc-quiz-unknown-note">이 카드는 이미 체크했어요.</div>';
+    html += '</div>';
+  }
+  html += '</section>';
   return html;
 }
+function fcMiniAnswer(index) {
+  if (!fc.active || fc.done || !fc.flipped) return;
+  const e = getEntry(fc.entries[fc.idx]);
+  if (!e) return;
+  const st = fcMiniEnsure(e);
+  if (!st.q || st.answered) return;
+  if (index < 0 || index >= st.q.options.length) return;
+  st.selected = index;
+  st.answered = true;
+  renderStudyPanelOnly();
+}
+function fcMiniNext() {
+  if (!fc.active || fc.done) return;
+  const e = getEntry(fc.entries[fc.idx]);
+  if (!e) return;
+  const st = fcMiniEnsure(e);
+  st.variant = (st.variant + 1) % 60;
+  st.answered = false;
+  st.selected = null;
+  st.key = '';
+  renderStudyPanelOnly();
+}
+function fcMiniUnknown() {
+  if (!fc.active || fc.done) return;
+  const e = getEntry(fc.entries[fc.idx]);
+  if (!e) return;
+  fcRate('unknown');
+}
+
 function fcSessionHtml() {
   const id = fc.entries[fc.idx];
   const e = getEntry(id);
@@ -4615,6 +4945,7 @@ function startFlashcard(scope, opts) {
     entries: entries.map(function (e) { return e.id; }),
     idx: 0, flipped: false, results: [], undoStack: [], done: false
   };
+  fcMiniReset();
   if (ui.studyMode === 'auto') autoStopHard();
   ui.studyMode = 'flashcard';
   ui.tab = 'study';
@@ -4624,6 +4955,7 @@ function startFlashcard(scope, opts) {
 function fcFlip() {
   if (!fc.active || fc.done) return;
   fc.flipped = !fc.flipped;
+  if (!fc.flipped) fcMiniReset();
   renderStudyPanelOnly();
 }
 function fcNav(delta) {
@@ -4632,6 +4964,7 @@ function fcNav(delta) {
   if (ni < 0 || ni >= fc.entries.length) return;
   fc.idx = ni;
   fc.flipped = false;
+  fcMiniReset();
   renderStudyPanelOnly();
 }
 function fcRate(rating) {
@@ -4653,6 +4986,7 @@ function fcRate(rating) {
   fc.undoStack.push({ date: today, entry: entrySnap, log: logSnap, idx: fc.idx, flipped: fc.flipped });
   fc.idx++;
   fc.flipped = false;
+  fcMiniReset();
   if (fc.idx >= fc.entries.length) fc.done = true;
   saveState();
   renderStudyPanelOnly();
@@ -4672,6 +5006,7 @@ function fcUndo() {
   fc.results.pop();
   fc.idx = snap.idx;
   fc.flipped = snap.flipped;
+  fcMiniReset();
   fc.done = false;
   saveState();
   renderStudyPanelOnly();
@@ -6124,6 +6459,10 @@ async function handleActionClick(e) {
       return;
     }
     case 'fc-flip': if (Date.now() < suppressClickUntil) return; fcFlip(); return;
+    /* v3.4: 플래시카드 뒷면 미니 문제 — 보기 클릭은 카드 뒤집기와 충돌하지 않는다 */
+    case 'fc-mini-answer': e.stopPropagation(); fcMiniAnswer(Number(el.dataset.index)); return;
+    case 'fc-mini-next': e.stopPropagation(); fcMiniNext(); return;
+    case 'fc-mini-unknown': e.stopPropagation(); fcMiniUnknown(); return;
     case 'fc-rate': fcRate(el.dataset.rating); return;
     case 'fc-prev': fcNav(-1); return;
     case 'fc-next': fcNav(1); return;
@@ -6508,7 +6847,7 @@ async function init() {
 
   /* 확장 훅 및 검증용 공개 핸들 (전역) */
   window.VocabApp = {
-    version: '3.3.0',
+    version: '3.4.0',
     hooks: {
       /* [PWA 훅] manifest.json · sw.js 연결 지점 (2단계에서 enablePWA 내부 구현) */
       pwa: { manifestPath: 'manifest.json', serviceWorkerPath: 'sw.js', enable: enablePWAHook },
@@ -6588,6 +6927,13 @@ async function init() {
       entryCount: examHitEntryCount, hitCount: examHitTotalCount, byExam: examHitCountsByExam,
       corpusFreqOf: function (e) { return parseInt(e && e.corpusFreq, 10) || 0; },
       filteredVocab: getFilteredVocab, testPool: testPoolEntries
+    },
+    /* v3.4 확장 핸들: 플래시카드 뒷면 기출·모의고사 미니 문제 패널 */
+    fcBack34: {
+      backHtml: fcBackHtml, panelHtml: fcMiniPanelHtml, buildQuestion: buildFcMiniQuestion,
+      typesOf: fcMiniTypesOf, ensure: fcMiniEnsure, state: function () { return fcMini; },
+      reset: fcMiniReset, answer: fcMiniAnswer, next: fcMiniNext, syncClass: syncFcSessionClass,
+      typeLabel: FC_MINI_TYPE_LABEL, examKindToType: fcMiniExamKindToType
     },
     /* v3.3 확장 핸들: 동의어·반의어 칩 체크/추가 · 내 동의어·반의어 · 학습 탭 세트 칩 · 마지막 학습 세트 */
     mine33: {
