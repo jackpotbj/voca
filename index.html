@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#2563eb">
-<meta name="description" content="9급 공무원 영단어·숙어 올인원 암기장 (v3.4) - 4,294 어휘(단어 3,758 + 숙어 536, Set 01~43 빈도순)·기출 examHits 메타데이터·★ 기출 출제 어휘 강조·43개 세트 새 단어 우선 학습 큐·보카 4지선다 8종(영↔한·동의어·반의어·예문 빈칸·혼동·다의어·랜덤 믹스)·혼동 어휘 비교·A4 시험지 인쇄·학습 대시보드·동의어/반의어 칩 원탭 체크(☐/☑)·내 동의어·반의어·학습 탭 Set 칩 그리드·플래시카드 뒷면 기출/모의고사 좌우 2단 패널, 외부 요청 없이 오프라인으로 동작하는 단일 HTML 학습 앱">
+<meta name="description" content="9급 공무원 영단어·숙어 올인원 암기장 (v3.4.1) - 4,294 어휘(단어 3,758 + 숙어 536, Set 01~43 빈도순)·기출 examHits 메타데이터·★ 기출 출제 어휘 강조·43개 세트 새 단어 우선 학습 큐·보카 4지선다 8종(영↔한·동의어·반의어·예문 빈칸·혼동·다의어·랜덤 믹스)·혼동 어휘 비교·A4 시험지 인쇄·학습 대시보드·동의어/반의어 칩 원탭 체크(☐/☑)·내 동의어·반의어·학습 탭 Set 칩 그리드·플래시카드 뒷면 기출/모의고사 좌우 2단 패널, 외부 요청 없이 오프라인으로 동작하는 단일 HTML 학습 앱">
 <title>9급 공무원 영단어·숙어 올인원 암기장</title>
 <!--
   [PWA 훅] 3단계: http/https 배포(PWA ZIP)에서만 JS(enablePWAHook)가 manifest.json 연결·sw.js 등록을 동적으로 수행한다.
@@ -1088,6 +1088,24 @@ html[data-theme="dark"] .fc-quiz.is-exam .fc-quiz-title { color: #ffe57f; }
   .fc-back-grid { grid-template-columns: minmax(0, 52fr) minmax(0, 48fr); gap: 1rem; align-items: start; }
   .fc-back-side { border-left: 1px solid var(--border); padding-left: 1rem; }
 }
+
+/* ===== [v3.4.1: 상단 버전 배지 v3.4.1] ===== */
+.ver-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  margin-left: 0.35rem;
+  padding: 0.06em 0.5em 0.1em;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--primary-text);
+  font-size: 0.68rem; font-weight: 800; letter-spacing: 0.01em; line-height: 1.35;
+  vertical-align: middle;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 420px) {
+  .brand-title { font-size: 1rem; }
+  .ver-badge { font-size: 0.64rem; margin-left: 0.25rem; }
+}
 </style>
 </head>
 <body>
@@ -1096,7 +1114,7 @@ html[data-theme="dark"] .fc-quiz.is-exam .fc-quiz-title { color: #ffe57f; }
     <div class="brand">
       <span class="brand-ico" aria-hidden="true">📚</span>
       <div>
-        <div class="brand-title">9급 공무원 영단어·숙어 올인원 암기장</div>
+        <div class="brand-title">9급 공무원 영단어·숙어 올인원 암기장 <span class="ver-badge" id="app-ver-badge" data-app-version="3.4.1" aria-label="현재 버전 3.4.1" title="현재 버전 v3.4.1">v3.4.1</span></div>
         <div class="brand-sub">외부 요청 0 · 오프라인 · 4,294 어휘(단어 3,758 + 숙어 536 · Set 01~43 빈도순) · ★기출 출제 어휘 · 새 단어 우선 · 보카 8종 퀴즈 · 동의어·반의어 칩 ☐/☑ · 뒷면 기출·모의고사</div>
       </div>
     </div>
@@ -3645,7 +3663,7 @@ function settingsHtml() {
   html += '<div><button type="button" class="btn danger small" data-action="data-reset">전체 데이터 초기화</button></div>';
   html += '</section>';
 
-  html += '<p class="hint" style="text-align:center;">9급 공무원 영단어·숙어 올인원 암기장 · v3.4 · 4,294 어휘 · Set 01~43 빈도순 · 기출 examHits · 새 단어 우선 학습 큐 · 동의어·반의어 칩 ☐/☑ 체크 · 내 동의어·반의어 · 학습 탭 세트 칩 · 뒷면 기출·모의고사 패널 · 단일 HTML 오프라인 앱</p>';
+  html += '<p class="hint" style="text-align:center;">9급 공무원 영단어·숙어 올인원 암기장 · v3.4.1 · 4,294 어휘 · Set 01~43 빈도순 · 기출 examHits · 새 단어 우선 학습 큐 · 동의어·반의어 칩 ☐/☑ 체크 · 내 동의어·반의어 · 학습 탭 세트 칩 · 뒷면 기출·모의고사 패널 · 단일 HTML 오프라인 앱</p>';
   return html;
 }
 
@@ -6753,7 +6771,39 @@ async function enablePWAHook() {
       document.head.appendChild(ai);
     }
     if ('serviceWorker' in navigator) {
-      try { await navigator.serviceWorker.register('sw.js'); } catch (e) {}
+      try {
+        /* [v3.4.1] sw.js 를 HTTP 캐시 없이 확인(updateViaCache:'none')하고, 새 서비스워커로 교체(controllerchange)되면
+           중복 리로드 루프를 막는 플래그와 함께 딱 한 번만 자동 새로고침한다. */
+        const swHadController = !!navigator.serviceWorker.controller;
+        let swReloading = false;
+        navigator.serviceWorker.addEventListener('controllerchange', function () {
+          if (swReloading || !swHadController) return;
+          swReloading = true;
+          /* 서비스워커가 열린 화면을 새 버전으로 다시 불러오는 경우(보통 즉시)에는 이 타이머가 실행되기 전에 문서가 교체된다.
+             그 밖의 경우에만 0.8초 뒤 한 번 새로고침하고, 15초 안에는 다시 하지 않아 중복 리로드 루프를 막는다. */
+          setTimeout(function () {
+            try {
+              const lastTs = Number(sessionStorage.getItem('vocab_sw_reload_ts') || 0);
+              if (lastTs && Date.now() - lastTs < 15000) return;
+              sessionStorage.setItem('vocab_sw_reload_ts', String(Date.now()));
+            } catch (e) {}
+            location.reload();
+          }, 800);
+        });
+        const swReg = await navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' });
+        if (swReg && swReg.addEventListener) {
+          swReg.addEventListener('updatefound', function () {
+            const nw = swReg.installing;
+            if (!nw) return;
+            nw.addEventListener('statechange', function () {
+              if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+                try { nw.postMessage('skipWaiting'); } catch (e) {}
+              }
+            });
+          });
+        }
+        try { if (swReg && typeof swReg.update === 'function') await swReg.update(); } catch (e) {}
+      } catch (e) {}
     }
     return true;
   } catch (e) { return false; }
@@ -6847,7 +6897,7 @@ async function init() {
 
   /* 확장 훅 및 검증용 공개 핸들 (전역) */
   window.VocabApp = {
-    version: '3.4.0',
+    version: '3.4.1',
     hooks: {
       /* [PWA 훅] manifest.json · sw.js 연결 지점 (2단계에서 enablePWA 내부 구현) */
       pwa: { manifestPath: 'manifest.json', serviceWorkerPath: 'sw.js', enable: enablePWAHook },
