@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#2563eb">
-<meta name="description" content="9급 공무원 영단어·숙어 올인원 암기장 (v3.4.1) - 4,294 어휘(단어 3,758 + 숙어 536, Set 01~43 빈도순)·기출 examHits 메타데이터·★ 기출 출제 어휘 강조·43개 세트 새 단어 우선 학습 큐·보카 4지선다 8종(영↔한·동의어·반의어·예문 빈칸·혼동·다의어·랜덤 믹스)·혼동 어휘 비교·A4 시험지 인쇄·학습 대시보드·동의어/반의어 칩 원탭 체크(☐/☑)·내 동의어·반의어·학습 탭 Set 칩 그리드·플래시카드 뒷면 기출/모의고사 좌우 2단 패널, 외부 요청 없이 오프라인으로 동작하는 단일 HTML 학습 앱">
+<meta name="description" content="9급 공무원 영단어·숙어 올인원 암기장 (v3.5) - 4,294 어휘(단어 3,758 + 숙어 536, Set 01~43 빈도순)·기출 examHits 메타데이터·★ 기출 출제 어휘 강조·43개 세트 새 단어 우선 학습 큐·보카 4지선다 8종(영↔한·동의어·반의어·예문 빈칸·혼동·다의어·랜덤 믹스)·혼동 어휘 비교·A4 시험지 인쇄·학습 대시보드·동의어/반의어 칩 원탭 체크(☐/☑)·내 동의어·반의어·학습 탭 Set 칩 그리드·플래시카드 뒷면 기출/모의고사 좌우 2단 패널·미니 문제 보기 ☐/☑ 체크·보기 뜻 확인(뜻 보기 토글), 외부 요청 없이 오프라인으로 동작하는 단일 HTML 학습 앱">
 <title>9급 공무원 영단어·숙어 올인원 암기장</title>
 <!--
   [PWA 훅] 3단계: http/https 배포(PWA ZIP)에서만 JS(enablePWAHook)가 manifest.json 연결·sw.js 등록을 동적으로 수행한다.
@@ -1089,6 +1089,26 @@ html[data-theme="dark"] .fc-quiz.is-exam .fc-quiz-title { color: #ffe57f; }
   .fc-back-side { border-left: 1px solid var(--border); padding-left: 1rem; }
 }
 
+/* ===== [v3.5: 미니 문제 보기 ☐/☑ 체크 버튼 · 보기 뜻 보조 줄 · 👁 뜻 보기 토글] ===== */
+.fc-quiz-head-actions { display: inline-flex; align-items: center; justify-content: flex-end; gap: 0.3rem; flex-wrap: wrap; }
+.btn.tiny.fc-quiz-meanings { white-space: nowrap; }
+.btn.tiny.fc-quiz-meanings[aria-pressed="true"] { border-color: var(--primary); color: var(--primary); background: var(--primary-weak); }
+.fc-quiz-options { align-items: start; }
+.fc-opt-cell { display: grid; gap: 0.08rem; min-width: 0; }
+.fc-opt-line { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.3rem; align-items: stretch; min-width: 0; }
+.fc-opt-line .fc-opt { min-width: 0; height: 100%; }
+.fc-opt-check { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; min-height: 38px; padding: 0 0.3rem; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); color: var(--muted); font-size: 1.16rem; font-weight: 800; line-height: 1; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.fc-opt-check .fc-check { pointer-events: none; }
+.fc-opt-check:active { transform: scale(0.96); }
+.fc-opt-check.is-checked { color: var(--primary); border-color: var(--primary); background: var(--primary-weak); }
+.fc-opt-check.check-marked { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 45%, transparent); background: var(--bad-weak); }
+.fc-opt-check.check-mine { color: var(--primary); border-color: var(--primary); background: var(--primary-weak); }
+.fc-opt-meaning { display: flex; align-items: baseline; gap: 0.28rem; padding: 0 0.1rem 0 0.18rem; font-size: 0.68rem; font-weight: 700; line-height: 1.2; color: var(--text); text-align: left; }
+.fc-opt-meaning .fom-label { flex: none; font-size: 0.6rem; font-weight: 850; color: var(--primary); letter-spacing: 0.02em; white-space: nowrap; }
+.fc-opt-meaning .fom-text { min-width: 0; overflow-wrap: anywhere; }
+.fc-opt-meaning.is-missing .fom-text { color: var(--muted); font-weight: 600; }
+.fc-quiz[data-answered="1"] { gap: 0.2rem; }
+
 /* ===== [v3.4.1: 상단 버전 배지 v3.4.1] ===== */
 .ver-badge {
   display: inline-flex; align-items: center; justify-content: center;
@@ -1114,7 +1134,7 @@ html[data-theme="dark"] .fc-quiz.is-exam .fc-quiz-title { color: #ffe57f; }
     <div class="brand">
       <span class="brand-ico" aria-hidden="true">📚</span>
       <div>
-        <div class="brand-title">9급 공무원 영단어·숙어 올인원 암기장 <span class="ver-badge" id="app-ver-badge" data-app-version="3.4.1" aria-label="현재 버전 3.4.1" title="현재 버전 v3.4.1">v3.4.1</span></div>
+        <div class="brand-title">9급 공무원 영단어·숙어 올인원 암기장 <span class="ver-badge" id="app-ver-badge" data-app-version="3.5" aria-label="현재 버전 3.5" title="현재 버전 v3.5">v3.5</span></div>
         <div class="brand-sub">외부 요청 0 · 오프라인 · 4,294 어휘(단어 3,758 + 숙어 536 · Set 01~43 빈도순) · ★기출 출제 어휘 · 새 단어 우선 · 보카 8종 퀴즈 · 동의어·반의어 칩 ☐/☑ · 뒷면 기출·모의고사</div>
       </div>
     </div>
@@ -3652,6 +3672,7 @@ function settingsHtml() {
   html += '<details class="faq"><summary>v3.2 43개 세트(Set 01~43 빈도순) · 새 단어 먼저 학습 큐는 어떻게 되나요</summary><p>기존 어휘 4,294개를 <b>빈도순</b>(① 기출 출제 횟수 examHits → ② 기출 문제지 원문 등장 횟수 corpusFreq → ③ 기존 우선순위 s0001~ → g0001~)으로 정렬한 뒤 100개씩 잘라 <b>Set 01~42(각 100개) + Set 43(94개) = 43세트</b>로 나눴어요. 어휘 ID는 그대로라 학습 기록은 이어집니다. 기본 학습 큐는 <b>새 단어 먼저(1회독 우선)</b>로, 애매함·모름 단어가 남아 있어도 미학습 새 단어 → 애매함+모름 복습 → 나머지 복습 예정 순서로 나옵니다. 큐 모드는 <b>새 단어 먼저 / 애매함+모름만 / 복습 먼저</b>에서 고를 수 있고, 선택한 세트의 새 단어를 모두 보면 <b>1회독 완료! 이제 애매함·모름 N개 복습하기</b> 안내와 복습 버튼이 나타납니다. 세트는 단어장·플래시카드·리스트·자동 재생·퀴즈(4지선다 8종·스펠링 주관식)·A4 시험지에서 <b>전체 / 단일 / 다중 / 구간(예: Set 01~05)</b>으로 고릅니다.</p></details>';
   html += '<details class="faq" id="faq-exam-hits"><summary>★ 기출 출제 어휘(examHits) · 기출 정답 강조는 어떻게 확인했나요</summary><p>2022~2026년 국가직·지방직 9급 영어 공식 문제지 원문(10회 · 20문항씩)과 공식 최종정답표를 1:1 대조해 <b>어휘 문항의 정답 선지</b>를 확인한 뒤, 해당 어휘에 <b>examHits</b>(시험명·문항 번호·유형·정답 단어·메모·verified)를 기록했습니다. 확인된 어휘 <b>' + examHitEntryCount() + '개</b>가 Set 01에 모여 있고, 단어장 카드·플래시카드 뒷면·테스트 해설에 <b>★ 기출 출제 내역</b> 박스와 정답 단어 강조가 표시됩니다. 기출 이력이 없는 어휘는 examHits가 빈 배열([])이며, 확인하지 못한 연도·문항·단어는 임의로 넣지 않았습니다.</p></details>';
   html += '<details class="faq" id="faq-fc-mini"><summary>v3.4 플래시카드 뒷면 기출·모의고사 패널 · ☐/☑ 체크 아이콘은 어떻게 쓰나요</summary><p>플래시카드 뒷면을 넓은 화면(가로 900px 이상, 태블릿 가로·PC)에서 보면 <b>왼쪽에 단어</b>(뜻·다의어·동의어/반의어 칩·예문/해석), <b>오른쪽에 기출·모의고사 패널</b>이 나란히 보여요. ★ 기출 출제 어휘는 오른쪽 위에 <b>★ 기출 출제 내역</b>이 먼저 나오고, 그 아래에 <b>[유형] 실전 연습 문제</b>(기출 유형에 맞춘 4지선다 1문항)가 붙어요. 일반 어휘는 <b>📝 모의고사 미니 문제</b> 1문항이 자동으로 나와요. 보기를 누르면 카드는 뒤집히지 않고 바로 <b>정답(초록)/오답(빨강) + 한 줄 해설</b>이 표시되며, 틀리면 <b>모름으로 체크하고 다음 ▶</b> 버튼으로 집중 복습에 담을 수 있어요. <b>🔄 다른 문제</b>를 누르면 유형이나 보기 순서가 바뀌어요. 좁은 화면(세로 폰)에서는 단어 아래로 1단으로 쌓여서 보여요. 동의어·반의어 칩 맨 앞의 <b>☐</b>는 아직 체크 전, <b>☑</b>는 체크됨(모름 등록 또는 내 동의어·반의어 추가)을 뜻해요.</p></details>';
+  html += '<details class="faq" id="faq-fc-opt-check"><summary>v3.5 미니 문제 보기 ☐/☑ 체크 · 보기 뜻 보기는 어떻게 쓰나요</summary><p>플래시카드 뒷면 미니 문제의 <b>4개 보기(1~4)</b> 오른쪽 끝에 <b>☐/☑ 체크 버튼</b>이 따로 붙어요. <b>☐ 체크 버튼만</b> 누르면 보기 본문(정답 제출)과 따로 동작하고 카드가 뒤집히지 않아요 — 이미 4,294개 목록(또는 내가 추가한 어휘)에 있는 단어는 <b>모름(집중 복습)</b>으로 등록(☑ · 다시 누르면 원복, 알고 있음 분리 보관 중이면 해제), 목록에 없는 단어는 <b>내 동의어·반의어</b>에 새 카드로 추가(☑ · 다시 누르면 취소)돼요. 왼쪽 동의어·반의어 칩과 같은 규칙이고, 보기 본문을 누르면 기존처럼 정답을 제출합니다. <b>답을 고르면</b> 1~4 보기 아래에 각 보기의 실제 뜻(뜻 유형 문제는 그 뜻에 대응하는 영단어)이 작은 보조 줄로 자동으로 표시되고, 답을 고르기 전에도 문제 헤더 <b>🔄 다른 문제</b> 옆의 <b>👁 뜻 보기</b>를 누르면 4개 보기 뜻을 펼쳐 볼 수 있어요(다시 누르면 <b>🙈 뜻 숨기기</b>). <b>🔄 다른 문제</b>로 다른 유형을 내면 뜻 보기는 닫힌 상태로 시작하고, ☑ 로 체크해 둔 상태는 그대로 남아요.</p></details>';
   html += '<details class="faq" id="faq-chip-mine"><summary>v3.3 동의어·반의어 칩 체크/추가 · 내 동의어·반의어는 어떻게 쓰나요</summary><p>단어장 카드·단어 상세·플래시카드 뒷면·테스트 해설에 보이는 <b>동의어·반의어 칩을 한 번 탭</b>하면 동의어/반의어를 몰라도 바로 체크할 수 있어요. <b>이미 4,294개 목록에 있는 단어</b>는 <b>모름(집중 복습)</b>으로 등록되고(알고 있음 분리 보관 중이면 해제), 칩에 <b>✓ 모름 등록</b>이 표시돼요. 다시 탭하면 이전 상태로 되돌아갑니다. <b>목록에 없는 단어</b>는 <b>내 동의어·반의어</b>로 추가되고 뜻이 자동으로 "[동의어] 표제어 뜻"처럼 들어가요(단어장 [내 동의어·반의어]에서 <b>뜻 수정·삭제</b> 가능, 다시 탭하면 추가 취소). 학습·테스트·A4 시험지의 세트 선택기에서 <b>내 동의어·반의어만</b> 또는 <b>포함</b>을 고를 수 있고, 홈 대시보드에는 <b>내 동의어·반의어 +N개</b>가 함께 표시돼요. 학습 탭 상단의 <b>Set 01~43 칩 그리드</b>에서는 <b>✓ 완료 · 최근 학습 · ▶ 여기 차례</b> 배지로 지금 어디를 해야 하는지 한눈에 보고, <b>▶ Set XX 이어서 시작</b>으로 바로 이어서 학습할 수 있어요.</p></details>';
   html += '<details class="faq"><summary>알고 있음 분리 · 애매함+모름 반복은 어떻게 되나요</summary><p>플래시카드에서 <b>알고 있음</b>을 누르면 그 단어는 <b>알고 있음(분리 보관)</b>으로 옮겨져 학습 중·애매함+모름 목록과 반복 세션에서 빠집니다. 단어장 상단 탭의 [알고 있음 (분리 보관)]에서 언제든 [애매함·모름·미학습]으로 되돌릴 수 있고, 단어 목록의 [✓ 알고 있음으로 분리] 버튼으로도 같은 분류를 할 수 있습니다. 플래시카드 상단의 <b>🔁 애매함+모름만 반복 시작</b> 버튼은 남은 애매함·모름만 모아 반복합니다. 퀴즈·A4 시험지에도 <b>알고 있음 제외</b>와 <b>애매함+모름만</b> 범위가 있습니다.</p></details>';
   html += '<details class="faq"><summary>SRS 복습 간격은 어떻게 되나요</summary><p>알고 있음: 1일 → 3일 → 7일 → 15일 → 30일 → 복습 완료. 애매함: 단계 유지·내일 다시. 모름: 1일 단계로 내려가고 오답노트에 추가됩니다. 테스트에서 오답노트 단어를 연속 2회 맞히면 오답노트에서 졸업합니다.</p></details>';
@@ -3663,7 +3684,7 @@ function settingsHtml() {
   html += '<div><button type="button" class="btn danger small" data-action="data-reset">전체 데이터 초기화</button></div>';
   html += '</section>';
 
-  html += '<p class="hint" style="text-align:center;">9급 공무원 영단어·숙어 올인원 암기장 · v3.4.1 · 4,294 어휘 · Set 01~43 빈도순 · 기출 examHits · 새 단어 우선 학습 큐 · 동의어·반의어 칩 ☐/☑ 체크 · 내 동의어·반의어 · 학습 탭 세트 칩 · 뒷면 기출·모의고사 패널 · 단일 HTML 오프라인 앱</p>';
+  html += '<p class="hint" style="text-align:center;">9급 공무원 영단어·숙어 올인원 암기장 · v3.5 · 4,294 어휘 · Set 01~43 빈도순 · 기출 examHits · 새 단어 우선 학습 큐 · 동의어·반의어 칩 ☐/☑ 체크 · 내 동의어·반의어 · 학습 탭 세트 칩 · 뒷면 기출·모의고사 패널 · 미니 문제 보기 ☐/☑ 체크·보기 뜻 확인 · 단일 HTML 오프라인 앱</p>';
   return html;
 }
 
@@ -4324,7 +4345,7 @@ function openMergeDefaultModal() {
 /* ===== [학습 탭 공통] ===== */
 let fc = { active: false, scope: 'all', baseScope: null, setArr: null, queueMode: 'new_first', onlyNew: false, repeatOnly: false, entries: [], idx: 0, flipped: false, results: [], undoStack: [], done: false };
 /* v3.4: 플래시카드 뒷면 미니 문제 상태 (현재 카드·variant·생성 문제·채점 여부) */
-let fcMini = { entryId: '', variant: 0, key: '', q: null, answered: false, selected: null };
+let fcMini = { entryId: '', variant: 0, key: '', q: null, answered: false, selected: null, showMeanings: false };
 let testState = { phase: 'setup', questions: [], idx: 0, answered: false, selected: null, typed: null, results: [], scope: 'all', setArr: null, queueMode: 'new_first', format: 'mcq', types: [], wanted: 10, maxQ: 0 };
 let swipeStart = null;
 let suppressClickUntil = 0;
@@ -4591,7 +4612,7 @@ function fcBackHtml(e) {
      [다른 문제] 버튼으로 유형 전환·보기 순서 재생성. */
 const FC_MINI_TYPE_LABEL = { syn: '동의어', ant: '반의어', w2m: '뜻', blank: '빈칸' };
 const _fcMiniCandCache = {};
-function fcMiniReset() { fcMini = { entryId: '', variant: 0, key: '', q: null, answered: false, selected: null }; }
+function fcMiniReset() { fcMini = { entryId: '', variant: 0, key: '', q: null, answered: false, selected: null, showMeanings: false }; }
 function syncFcSessionClass() {
   const on = ui.tab === 'study' && ui.studyMode === 'flashcard' && fc.active && !fc.done;
   const b = document.body;
@@ -4762,6 +4783,7 @@ function fcMiniEnsure(e) {
     fcMini.key = key;
     fcMini.answered = false;
     fcMini.selected = null;
+    fcMini.showMeanings = false;   /* v3.5: 새 문제는 뜻 숨김 상태로 시작 */
   }
   return fcMini;
 }
@@ -4774,14 +4796,27 @@ function fcMiniPanelHtml(e) {
   const selected = st.selected;
   const rated = fc.results.some(function (r) { return r.id === e.id; });
   let html = '<section class="fc-quiz' + (isExam ? ' is-exam' : '') + '" id="fc-quiz" data-qtype="' + q.type + '" data-variant="' + st.variant + '" data-exam="' + (isExam ? '1' : '0') + '" data-exam-kind="' + esc(q.examKind || '') + '" data-answered="' + (answered ? '1' : '0') + '" aria-label="' + (isExam ? '실전 연습 문제' : '모의고사 미니 문제') + '">';
-  html += '<div class="fc-quiz-head"><span class="fc-quiz-title" id="fc-quiz-title">' + esc(q.title) + '</span><button type="button" class="btn tiny fc-quiz-next" data-action="fc-mini-next" id="fc-mini-next" title="다른 유형·보기 순서로 바꿉니다">🔄 다른 문제</button></div>';
+  const showMeanings = !!st.showMeanings;   /* v3.5: 답을 고르면 자동 ON(fcMiniAnswer) · 헤더 [👁 뜻 보기/🙈 뜻 숨기기] 토글로 변경 */
+  html += '<div class="fc-quiz-head"><span class="fc-quiz-title" id="fc-quiz-title">' + esc(q.title) + '</span><span class="fc-quiz-head-actions">';
+  html += '<button type="button" class="btn tiny fc-quiz-meanings" data-action="fc-mini-meanings" id="fc-mini-meanings" aria-pressed="' + (showMeanings ? 'true' : 'false') + '" title="4개 보기의 뜻을 펼치거나 숨깁니다">' + (showMeanings ? '🙈 뜻 숨기기' : '👁 뜻 보기') + '</button>';
+  html += '<button type="button" class="btn tiny fc-quiz-next" data-action="fc-mini-next" id="fc-mini-next" title="다른 유형·보기 순서로 바꿉니다">🔄 다른 문제</button>';
+  html += '</span></div>';
   html += '<div class="fc-quiz-instruction" id="fc-quiz-instruction">' + esc(q.instruction) + '</div>';
   html += '<div class="fc-quiz-prompt" id="fc-quiz-prompt">' + q.promptHtml + '</div>';
   html += '<div class="fc-quiz-options" id="fc-quiz-options" role="group" aria-label="보기">';
   q.options.forEach(function (opt, i) {
+    const info = fcMiniOptionInfo(q, e, opt);            /* v3.5: 보기 뜻 조회 — state.vocab 의 실제 meaning 만 사용 */
+    const cs = fcMiniCheckState(info.word, e, info.rel); /* v3.5: 왼쪽 동의어·반의어 칩과 같은 ☐/☑ 상태 */
     let cls = 'fc-opt';
     if (answered) { if (i === q.correctIndex) cls += ' correct'; else if (i === selected) cls += ' wrong'; }
+    const ccls = 'fc-opt-check' + (cs.checked ? ' is-checked' : '') + (cs.kind === 'base' && cs.checked ? ' check-marked' : '') + (cs.kind === 'mine' && cs.checked ? ' check-mine' : '');
+    html += '<div class="fc-opt-cell' + (showMeanings ? ' with-meaning' : '') + '" data-index="' + i + '">';
+    html += '<div class="fc-opt-line">';
     html += '<button type="button" class="' + cls + '" data-action="fc-mini-answer" data-index="' + i + '"' + (answered ? ' disabled' : '') + '><span class="opt-num">' + (i + 1) + '</span><span class="opt-text">' + esc(opt) + '</span></button>';
+    html += '<button type="button" class="' + ccls + '" data-action="fc-mini-check" data-index="' + i + '" data-kind="' + cs.kind + '" data-word="' + esc(info.word) + '" aria-pressed="' + (cs.checked ? 'true' : 'false') + '" data-checked="' + (cs.checked ? 'true' : 'false') + '" aria-label="' + esc(opt) + ' 체크 — 모름 등록 또는 내 동의어·반의어 추가" title="' + esc(fcMiniCheckTitle(cs, e, info.rel)) + '"><span class="fc-check" aria-hidden="true">' + (cs.checked ? '☑' : '☐') + '</span></button>';
+    html += '</div>';
+    if (showMeanings) html += '<div class="fc-opt-meaning' + (info.meaningOk ? '' : ' is-missing') + '" id="fc-opt-meaning-' + i + '" data-opt-meaning="' + i + '"><span class="fom-label">' + info.meaningLabel + '</span><span class="fom-text">' + esc(info.meaningText) + '</span></div>';
+    html += '</div>';
   });
   html += '</div>';
   if (answered) {
@@ -4805,6 +4840,7 @@ function fcMiniAnswer(index) {
   if (index < 0 || index >= st.q.options.length) return;
   st.selected = index;
   st.answered = true;
+  st.showMeanings = true;   /* v3.5: 답을 고르면 4개 보기 뜻 자동 표시 */
   renderStudyPanelOnly();
 }
 function fcMiniNext() {
@@ -4815,6 +4851,7 @@ function fcMiniNext() {
   st.variant = (st.variant + 1) % 60;
   st.answered = false;
   st.selected = null;
+  st.showMeanings = false;   /* v3.5: 다른 문제는 뜻 숨김 상태로 */
   st.key = '';
   renderStudyPanelOnly();
 }
@@ -4823,6 +4860,80 @@ function fcMiniUnknown() {
   const e = getEntry(fc.entries[fc.idx]);
   if (!e) return;
   fcRate('unknown');
+}
+/* ===== [v3.5: 미니 문제 보기 ☐/☑ 체크 + 보기 4개 뜻 확인] =====
+   - 보기 오른쪽의 ☐/☑ 버튼(fc-mini-check)은 보기 본문(정답 제출 fc-mini-answer)과 분리된 별도 버튼이며,
+     왼쪽 동의어·반의어 칩과 같은 chipTap(word, rel, srcId) 로직을 그대로 탄다.
+       · 4,294개 목록(또는 내 동의어·반의어)에 있는 단어 → 모름(집중 복습) 등록, 재탭 시 이전 상태로 원복
+       · 목록에 없는 단어 → 내 동의어·반의어에 새 카드로 추가(중복 방지), 재탭 시 취소
+     뜻 유형(w2m)의 보기는 이미 한국어 뜻이므로, 그 뜻에 해당하는 어휘의 영단어를 찾아 연결한다.
+   - 보기 뜻은 state.vocab 의 실제 meaning 만 조회한다(추측 생성 없음 · 없으면 '뜻 정보 없음').
+     답을 고르면 answered=true 와 함께 자동 표시되고, 답 고르기 전에도 헤더 [👁 뜻 보기] 토글로 펼친다. */
+function fcMiniEntryByMeaning(meaning, refEntry) {
+  const want = String(meaning == null ? '' : meaning).trim();
+  if (!want) return null;
+  let sameType = null, any = null;
+  for (let i = 0; i < state.vocab.length; i++) {
+    const x = state.vocab[i];
+    if (!x || isMineEntry(x)) continue;
+    if (String(x.meaning || '').trim() !== want) continue;
+    if (!any) any = x;
+    if (refEntry && x.type === refEntry.type && x.pos === refEntry.pos) return x;
+    if (!sameType && refEntry && x.type === refEntry.type) sameType = x;
+  }
+  return sameType || any;
+}
+function fcMiniOptionInfo(q, e, opt) {
+  const text = String(opt == null ? '' : opt).trim();
+  if (q.type === 'w2m') {
+    const en = fcMiniEntryByMeaning(text, e);
+    return {
+      word: en ? en.word : text, resolved: !!en, rel: 'syn',
+      meaningLabel: '영단어', meaningText: en ? en.word : '대응 영단어 정보 없음', meaningOk: !!en
+    };
+  }
+  const en = findEntryByWord(text, { base: true }) || findEntryByWord(text, { mine: true });
+  const meaning = en ? String(en.meaning || '').trim() : '';
+  return {
+    word: text, resolved: !!en, rel: q.type === 'ant' ? 'ant' : 'syn',
+    meaningLabel: '뜻', meaningText: meaning || '뜻 정보 없음', meaningOk: !!meaning
+  };
+}
+function fcMiniCheckState(word, e, rel) {
+  const st = chipStatusOf(word, e, rel === 'ant' ? 'ant' : 'syn');
+  if (st.kind === 'mine') return { kind: 'mine', checked: !!st.sameRef, status: st.status };
+  if (st.kind === 'base') return { kind: 'base', checked: !!st.marked, status: st.status };
+  return { kind: 'new', checked: false, status: '' };
+}
+function fcMiniCheckTitle(cs, e, rel) {
+  const r = rel === 'ant' ? 'ant' : 'syn';
+  if (cs.kind === 'mine') {
+    return cs.checked ? '내 동의어·반의어에 추가됨 — 다시 누르면 이 표제어에서의 추가를 취소합니다.'
+      : '이미 내 동의어·반의어에 있어요 — 누르면 "' + e.word + '"의 ' + CHIP_REL_LABEL[r] + ' 연결을 추가합니다.';
+  }
+  if (cs.kind === 'base' && cs.checked) return '모름(집중 복습)으로 등록됨 — 다시 누르면 이전 상태로 되돌립니다.';
+  if (cs.kind === 'base') return '누르면 이 단어를 모름(집중 복습)으로 등록합니다.' + (cs.status === 'known' ? ' (알고 있음 분리 보관에서 꺼냅니다)' : '');
+  return '누르면 내 동의어·반의어에 추가하고 모름(집중 복습)으로 등록합니다.';
+}
+function fcMiniCheck(index) {
+  if (!fc.active || fc.done || !fc.flipped) return;
+  const e = getEntry(fc.entries[fc.idx]);
+  if (!e) return;
+  const st = fcMiniEnsure(e);
+  const q = st.q;
+  if (!q || !q.options || index < 0 || index >= q.options.length) return;
+  const info = fcMiniOptionInfo(q, e, q.options[index]);
+  if (q.type === 'w2m' && !info.resolved) { toast('이 보기에 대응하는 어휘를 찾지 못해 체크할 수 없어요.'); return; }
+  chipTap(info.word, info.rel, e.id);
+}
+function fcMiniToggleMeanings() {
+  if (!fc.active || fc.done || !fc.flipped) return;
+  const e = getEntry(fc.entries[fc.idx]);
+  if (!e) return;
+  const st = fcMiniEnsure(e);
+  if (!st.q) return;
+  st.showMeanings = !st.showMeanings;
+  renderStudyPanelOnly();
 }
 
 function fcSessionHtml() {
@@ -6481,6 +6592,9 @@ async function handleActionClick(e) {
     case 'fc-mini-answer': e.stopPropagation(); fcMiniAnswer(Number(el.dataset.index)); return;
     case 'fc-mini-next': e.stopPropagation(); fcMiniNext(); return;
     case 'fc-mini-unknown': e.stopPropagation(); fcMiniUnknown(); return;
+    /* v3.5: 미니 문제 보기 ☐/☑ 체크(보기 본문 클릭과 분리) · 👁 뜻 보기 토글 */
+    case 'fc-mini-check': e.stopPropagation(); fcMiniCheck(Number(el.dataset.index)); return;
+    case 'fc-mini-meanings': e.stopPropagation(); fcMiniToggleMeanings(); return;
     case 'fc-rate': fcRate(el.dataset.rating); return;
     case 'fc-prev': fcNav(-1); return;
     case 'fc-next': fcNav(1); return;
@@ -6897,7 +7011,7 @@ async function init() {
 
   /* 확장 훅 및 검증용 공개 핸들 (전역) */
   window.VocabApp = {
-    version: '3.4.1',
+    version: '3.5',
     hooks: {
       /* [PWA 훅] manifest.json · sw.js 연결 지점 (2단계에서 enablePWA 내부 구현) */
       pwa: { manifestPath: 'manifest.json', serviceWorkerPath: 'sw.js', enable: enablePWAHook },
@@ -6984,6 +7098,11 @@ async function init() {
       typesOf: fcMiniTypesOf, ensure: fcMiniEnsure, state: function () { return fcMini; },
       reset: fcMiniReset, answer: fcMiniAnswer, next: fcMiniNext, syncClass: syncFcSessionClass,
       typeLabel: FC_MINI_TYPE_LABEL, examKindToType: fcMiniExamKindToType
+    },
+    /* v3.5 확장 핸들: 미니 문제 보기 ☐/☑ 체크 · 보기 뜻 확인 */
+    fcBack35: {
+      optionInfo: fcMiniOptionInfo, checkState: fcMiniCheckState, checkTitle: fcMiniCheckTitle,
+      check: fcMiniCheck, toggleMeanings: fcMiniToggleMeanings, entryByMeaning: fcMiniEntryByMeaning
     },
     /* v3.3 확장 핸들: 동의어·반의어 칩 체크/추가 · 내 동의어·반의어 · 학습 탭 세트 칩 · 마지막 학습 세트 */
     mine33: {
