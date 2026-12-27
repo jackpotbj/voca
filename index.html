@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#2563eb">
-<meta name="description" content="9급 공무원 영단어·숙어 올인원 암기장 (v3.6) - 4,294 어휘(단어 3,758 + 숙어 536, Set 01~43 빈도순)·기출 examHits 메타데이터·★ 기출 출제 어휘 강조·43개 세트 새 단어 우선 학습 큐·보카 4지선다 8종(영↔한·동의어·반의어·예문 빈칸·혼동·다의어·랜덤 믹스)·혼동 어휘 비교·A4 시험지 인쇄·학습 대시보드·동의어/반의어 칩 원탭 체크(☐/☑)·내 동의어·반의어·학습 탭 Set 칩 그리드·플래시카드 뒷면 기출/모의고사 좌우 2단 패널·미니 문제 보기 ☐/☑ 체크·보기 뜻 확인(뜻 보기 토글)·동의어·반의어 3,623개 전체 한국어 뜻 사전 내장, 외부 요청 없이 오프라인으로 동작하는 단일 HTML 학습 앱">
+<meta name="description" content="9급 공무원 영단어·숙어 올인원 암기장 (v3.6.1) - 4,294 어휘(단어 3,758 + 숙어 536, Set 01~43 빈도순)·기출 examHits 메타데이터·★ 기출 출제 어휘 강조·43개 세트 새 단어 우선 학습 큐·보카 4지선다 8종(영↔한·동의어·반의어·예문 빈칸·혼동·다의어·랜덤 믹스)·혼동 어휘 비교·A4 시험지 인쇄·학습 대시보드·동의어/반의어 칩 원탭 체크(☐/☑)·내 동의어·반의어·학습 탭 Set 칩 그리드·플래시카드 뒷면 기출/모의고사 좌우 2단 패널·미니 문제 보기 ☐/☑ 체크·보기 뜻 확인(뜻 보기 토글)·동의어·반의어 3,623개 전체 한국어 뜻 사전 내장, 외부 요청 없이 오프라인으로 동작하는 단일 HTML 학습 앱">
 <title>9급 공무원 영단어·숙어 올인원 암기장</title>
 <!--
   [PWA 훅] 3단계: http/https 배포(PWA ZIP)에서만 JS(enablePWAHook)가 manifest.json 연결·sw.js 등록을 동적으로 수행한다.
@@ -890,10 +890,10 @@ html[data-theme="dark"] .print-preview-frame { background: #111827; }
 .set-mode-row .f-label, .set-mode-row > span:first-child { font-size: 0.8rem; font-weight: 750; color: var(--muted); }
 .set-selector .segmented { flex: 1 1 13rem; }
 .set-sel-label { font-size: 0.8rem; font-weight: 750; color: var(--primary); overflow-wrap: anywhere; }
-.set-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr)); gap: 0.35rem; max-height: 16rem; overflow-y: auto; padding: 0.15rem; }
-.set-chip { display: flex; flex-direction: column; align-items: flex-start; gap: 0.05rem; border: 1px solid var(--border); background: var(--surface); border-radius: 10px; padding: 0.35rem 0.45rem; font-size: 0.72rem; font-weight: 700; color: var(--text); text-align: left; line-height: 1.25; min-width: 0; }
-.set-chip .sc-no { font-size: 0.84rem; font-weight: 850; }
-.set-chip .sc-meta { font-size: 0.64rem; color: var(--muted); font-weight: 600; line-height: 1.3; }
+.set-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr)); grid-auto-rows: max-content; align-content: start; gap: 0.35rem; max-height: 16rem; overflow-y: auto; padding: 0.15rem; }
+.set-chip { display: flex; flex-direction: column; align-items: flex-start; gap: 0.05rem; border: 1px solid var(--border); background: var(--surface); border-radius: 10px; padding: 0.35rem 0.45rem; font-size: 0.72rem; font-weight: 700; color: var(--text); text-align: left; line-height: 1.25; min-width: 0; height: auto; flex: none; overflow: visible; }
+.set-chip .sc-no { font-size: 0.84rem; font-weight: 850; flex: none; }
+.set-chip .sc-meta { font-size: 0.64rem; color: var(--muted); font-weight: 600; line-height: 1.3; flex: none; }
 .set-chip.on { border-color: var(--primary); background: var(--primary-weak); color: var(--primary); }
 .set-chip.on .sc-meta { color: var(--primary); }
 .set-chip.done { border-color: color-mix(in srgb, var(--good) 45%, transparent); }
@@ -988,8 +988,8 @@ html[data-theme="dark"] .chip.chip-tapable.exam-answer { background: #4a3b00; co
 .mine-summary { font-size: 0.78rem; font-weight: 750; color: var(--primary); background: var(--primary-weak); border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent); border-radius: 999px; padding: 0.08rem 0.55rem; white-space: nowrap; }
 .mine-summary b { font-weight: 850; }
 
-.set-chip.v33 { min-height: 3.35rem; }
-.set-chip .sc-flags { display: flex; flex-wrap: wrap; gap: 0.12rem; margin: 0.06rem 0; }
+.set-chip.v33 { min-height: 3.35rem; height: auto; flex: none; overflow: visible; }
+.set-chip .sc-flags { display: flex; flex-wrap: wrap; gap: 0.12rem; margin: 0.06rem 0; flex: none; }
 .set-chip .sc-flags:empty { display: none; }
 .sc-flag { display: inline-block; font-size: 0.58rem; font-weight: 850; line-height: 1.35; padding: 0.02rem 0.28rem; border-radius: 5px; white-space: nowrap; }
 .sc-flag.flag-done { background: var(--good-weak); color: var(--good); }
@@ -1002,6 +1002,22 @@ html[data-theme="dark"] .chip.chip-tapable.exam-answer { background: #4a3b00; co
 .set-chip.v33.recommended .sc-no { color: var(--primary); }
 .set-chip.v33.on { border-color: var(--primary); background: var(--primary-weak); color: var(--primary); }
 .set-chip.v33.on .sc-meta { color: var(--primary); }
+/* v3.6.1: 복습 박스(복습 01, 복습 02, …) — Set 01~43 과 가볍게 구분되는 보라 계열 테두리 */
+.set-chip.v33.review-chip { border-color: color-mix(in srgb, #8b5cf6 55%, var(--border)); background: color-mix(in srgb, #8b5cf6 9%, var(--surface)); }
+.set-chip.v33.review-chip .sc-no { color: #6d28d9; }
+.set-chip.v33.review-chip .sc-meta { color: var(--text); opacity: 0.86; }
+.set-chip.v33.review-chip.review-flash { box-shadow: 0 0 0 3px color-mix(in srgb, #8b5cf6 45%, transparent); }
+html[data-theme="dark"] .set-chip.v33.review-chip { border-color: #a78bfa; background: #2a2440; }
+html[data-theme="dark"] .set-chip.v33.review-chip .sc-no { color: #c4b5fd; }
+.sc-flag.flag-review { background: #ede9fe; color: #6d28d9; }
+html[data-theme="dark"] .sc-flag.flag-review { background: #3b2f63; color: #ddd6fe; }
+.sc-flag.flag-unsure { background: var(--good-weak); color: var(--good); }
+.stud-set-none { display: none; }
+.study-set-badges { display: flex; align-items: center; gap: 0.3rem; flex-wrap: wrap; }
+.review-mode-row { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
+.review-mode-row .segmented { flex: 0 1 auto; }
+.badge-review { background: #ede9fe; color: #6d28d9; border: 1px solid color-mix(in srgb, #8b5cf6 45%, transparent); font-weight: 800; }
+html[data-theme="dark"] .badge-review { background: #3b2f63; color: #ddd6fe; }
 
 .study-set-card { display: grid; gap: 0.5rem; padding: 0.8rem; margin-bottom: 0.65rem; }
 .study-set-head { display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; flex-wrap: wrap; }
@@ -1009,7 +1025,7 @@ html[data-theme="dark"] .chip.chip-tapable.exam-answer { background: #4a3b00; co
 .study-now-bar { display: grid; gap: 0.4rem; padding: 0.65rem; border: 1px solid var(--primary); background: var(--primary-weak); border-radius: 13px; }
 .study-now-bar .btn { width: 100%; font-weight: 800; white-space: normal; }
 .study-now-why { font-size: 0.78rem; color: var(--text); font-weight: 600; line-height: 1.5; }
-.study-set-grid { position: relative; max-height: 15.5rem; }
+.study-set-grid { position: relative; max-height: 19rem; }   /* v3.6.1: 390px에서 전체+Set 01~11(4행)이 잘림 없이 보이게 */
 .set-mode-row .segmented { flex-wrap: wrap; }
 .set-mine-include { font-size: 0.82rem; }
 @media (max-width: 520px) {
@@ -1134,7 +1150,7 @@ html[data-theme="dark"] .fc-quiz.is-exam .fc-quiz-title { color: #ffe57f; }
     <div class="brand">
       <span class="brand-ico" aria-hidden="true">📚</span>
       <div>
-        <div class="brand-title">9급 공무원 영단어·숙어 올인원 암기장 <span class="ver-badge" id="app-ver-badge" data-app-version="3.6" aria-label="현재 버전 3.6" title="현재 버전 v3.6">v3.6</span></div>
+        <div class="brand-title">9급 공무원 영단어·숙어 올인원 암기장 <span class="ver-badge" id="app-ver-badge" data-app-version="3.6.1" aria-label="현재 버전 3.6.1" title="현재 버전 v3.6.1">v3.6.1</span></div>
         <div class="brand-sub">외부 요청 0 · 오프라인 · 4,294 어휘(단어 3,758 + 숙어 536 · Set 01~43 빈도순) · ★기출 출제 어휘 · 새 단어 우선 · 보카 8종 퀴즈 · 동의어·반의어 칩 ☐/☑ · 뒷면 기출·모의고사</div>
       </div>
     </div>
@@ -1408,6 +1424,7 @@ function defaultSettings() {
     },
     lastStudiedSet: null,        /* v3.3: 마지막으로 학습·평가한 세트(1~43) — 최근 학습/추천 세트 표시용 */
     lastStudiedAt: null,         /* v3.3: 마지막 학습한 날짜 YYYY-MM-DD */
+    reviewMode: 'unknown',       /* v3.6.1: 복습 박스 대상 — unknown(모름만·기본) | repeat(애매함+모름) */
     schemaVersion: 7             /* v3.3: 동의어·반의어 칩 체크/추가 · 내 동의어·반의어 · 학습 탭 세트 칩 · lastStudiedSet */
   };
 }
@@ -2740,6 +2757,71 @@ function setChipV33Html(no, m, s, opts) {
     '<span class="sc-flags">' + flags + '</span>' +
     '<span class="sc-meta">학습함 ' + s.studied + '/' + m.total + '<br>새 ' + s['new'] + ' · 애+모 ' + s.repeat + '</span></button>';
 }
+/* ===== [v3.6.1: 복습 박스 — Set 43 바로 뒤에 복습 01, 복습 02, … 를 100개씩 자동 생성] =====
+   대상(매번 실시간 계산 · 중복 없음):
+     ① Set 01~43 중 1회독 완료(새 단어 0개)인 세트에 남아 있는 '모름'(memStatus unknown)
+     ② 내 동의어·반의어(mine) 전부 — 완전 암기(mastered)·알고 있음(known, 분리 보관)은 제외
+   정렬: ① 완료 세트 모름은 빈도순(compareByRank) → ② 내 동의어·반의어는 추가순(addedAt + 배열 순).
+   번호는 저장하지 않고 계산하므로 1회독 완료·체크·'알고 있음' 이동 때마다 배치와 개수가 바로 갱신된다.
+   복습 박스는 원본 Set 01~43의 번호·순서·통계(setNo·rank·학습 기록)를 바꾸지 않는다. */
+const REVIEW_BOX_SIZE = SET_SIZE;
+function reviewMode() { return state.settings && state.settings.reviewMode === 'repeat' ? 'repeat' : 'unknown'; }
+function reviewLabel(no) { return '복습 ' + pad2(parseInt(no, 10) || 1); }
+function completedSetFlags() {
+  const stats = allSetStats();
+  const done = {};
+  for (let i = 0; i < SET_COUNT; i++) { const s = stats[i]; if (s && s.total > 0 && s.oneRoundDone) done[i + 1] = true; }
+  return done;
+}
+function mineOrderedEntries() {
+  const arr = [];
+  state.vocab.forEach(function (e, i) { if (isMineEntry(e)) arr.push({ e: e, i: i }); });
+  arr.sort(function (a, b) {
+    const da = a.e.addedAt || '', db = b.e.addedAt || '';
+    if (da !== db) { if (!da) return 1; if (!db) return -1; return da < db ? -1 : 1; }
+    return a.i - b.i;
+  });
+  return arr.map(function (x) { return x.e; });
+}
+function reviewPoolEntries(mode) {
+  const md = mode || reviewMode();
+  const done = completedSetFlags();
+  const base = state.vocab.filter(function (e) {
+    if (isMineEntry(e) || e.mastered || isKnownEntry(e)) return false;
+    if (!done[entrySetNo(e)]) return false;
+    const st = memStatusOf(e);
+    return md === 'repeat' ? (st === 'unknown' || st === 'unsure') : (st === 'unknown');
+  });
+  base.sort(compareByRank);
+  /* 내 동의어·반의어는 '미완료'(알고 있음·완전 암기가 아닌) 단어를 추가순으로 이어 붙인다 */
+  const mine = mineOrderedEntries().filter(function (e) { return !e.mastered && !isKnownEntry(e); });
+  return base.concat(mine);
+}
+function reviewBoxes(mode) {
+  const list = reviewPoolEntries(mode);
+  const boxes = [];
+  for (let i = 0; i < list.length; i += REVIEW_BOX_SIZE) boxes.push(list.slice(i, i + REVIEW_BOX_SIZE));
+  return boxes;
+}
+function reviewBoxEntries(no, mode) {
+  const boxes = reviewBoxes(mode);
+  const i = (parseInt(no, 10) || 0) - 1;
+  return (i >= 0 && i < boxes.length) ? boxes[i] : [];
+}
+function reviewBoxChipHtml(no, box) {
+  let unk = 0, un = 0, baseN = 0, mineN = 0;
+  box.forEach(function (e) {
+    const st = memStatusOf(e);
+    if (st === 'unknown') unk++; else if (st === 'unsure') un++;
+    if (isMineEntry(e)) mineN++; else baseN++;
+  });
+  const srcTxt = (mineN && baseN) ? ('완료 ' + baseN + ' + 내 ' + mineN) : (mineN ? '내 동의어·반의어' : '완료 세트 모름');
+  const flags = '<span class="sc-flag flag-review" data-flag="review">모름 ' + unk + '</span>' + (un ? '<span class="sc-flag flag-unsure" data-flag="unsure">애매 ' + un + '</span>' : '');
+  return '<button type="button" class="set-chip v33 review-chip" data-action="review-box-open" data-box="' + no + '" id="study-review-chip-' + no + '" data-count="' + box.length + '" title="' + esc(reviewLabel(no) + ' · ' + box.length + '개 (모름 ' + unk + (un ? ' · 애매함 ' + un : '') + ') — 누르면 바로 이 단어들로 플래시카드 복습') + '">' +
+    '<span class="sc-no">' + reviewLabel(no) + '</span>' +
+    '<span class="sc-flags">' + flags + '</span>' +
+    '<span class="sc-meta">총 ' + box.length + '개<br>' + srcTxt + '</span></button>';
+}
 /* ===== [v3.2: 단어장 상단 세트 선택 — Set 01~43(빈도순) + 세트별 상태(학습함/100 · 새 단어 · 애매함+모름 · 알고 있음 · 1회독 완료)] ===== */
 function vocabSetGridHtml() {
   const metas = getSetMetas();
@@ -3720,7 +3802,7 @@ function settingsHtml() {
   html += '<div><button type="button" class="btn danger small" data-action="data-reset">전체 데이터 초기화</button></div>';
   html += '</section>';
 
-  html += '<p class="hint" style="text-align:center;">9급 공무원 영단어·숙어 올인원 암기장 · v3.6 · 4,294 어휘 · Set 01~43 빈도순 · 기출 examHits · 새 단어 우선 학습 큐 · 동의어·반의어 칩 ☐/☑ 체크 · 내 동의어·반의어 · 학습 탭 세트 칩 · 뒷면 기출·모의고사 패널 · 미니 문제 보기 ☐/☑ 체크·보기 뜻 확인 · 동의어·반의어 3,623개 뜻 사전 · 단일 HTML 오프라인 앱</p>';
+  html += '<p class="hint" style="text-align:center;">9급 공무원 영단어·숙어 올인원 암기장 · v3.6.1 · 4,294 어휘 · Set 01~43 빈도순 · 기출 examHits · 새 단어 우선 학습 큐 · 동의어·반의어 칩 ☐/☑ 체크 · 내 동의어·반의어 · 학습 탭 세트 칩 · 뒷면 기출·모의고사 패널 · 미니 문제 보기 ☐/☑ 체크·보기 뜻 확인 · 동의어·반의어 3,623개 뜻 사전 · 단일 HTML 오프라인 앱</p>';
   return html;
 }
 
@@ -4411,8 +4493,12 @@ function studySetOverviewHtml() {
   const ctx = studySetCtx();
   const curSel = getSetSel(ctx);
   const curArr = expandSetSel(curSel);
+  const rMode = reviewMode();
+  const rPool = reviewPoolEntries(rMode);
+  const rBoxes = [];
+  for (let rbi = 0; rbi < rPool.length; rbi += REVIEW_BOX_SIZE) rBoxes.push(rPool.slice(rbi, rbi + REVIEW_BOX_SIZE));
   let html = '<div class="card study-set-card" id="study-set-card">';
-  html += '<div class="study-set-head"><strong class="study-set-title">📚 세트 선택 — 지금 어디까지 했나</strong><span class="badge badge-done" id="study-set-progress-badge">1회독 완료 ' + rp.done + ' / 43</span></div>';
+  html += '<div class="study-set-head"><strong class="study-set-title">📚 세트 선택 — 지금 어디까지 했나</strong><span class="study-set-badges">' + (rBoxes.length ? '<span class="badge badge-review" id="study-review-badge">복습 박스 ' + rBoxes.length + '개 · 총 ' + rPool.length + '개</span><button type="button" class="btn tiny" data-action="study-jump-review" id="study-jump-review">↘ 복습으로</button>' : '') + '<span class="badge badge-done" id="study-set-progress-badge">1회독 완료 ' + rp.done + ' / 43</span></span></div>';
   html += '<div class="study-now-bar" id="study-now-bar">';
   if (rec) {
     const rs = stats[rec - 1], rm = metas[rec - 1];
@@ -4428,15 +4514,21 @@ function studySetOverviewHtml() {
   }
   html += '</div>';
   html += '<div class="set-status-line" id="study-set-status">지금 선택: <b id="study-set-current">' + esc(setSelSummaryLabel(curSel)) + '</b>' + (last ? ' · 최근 학습 <b id="study-last-set">' + setLabel(last) + '</b>' + (state.settings.lastStudiedAt ? ' (' + esc(state.settings.lastStudiedAt) + ')' : '') : '') + '</div>';
-  html += '<div class="set-grid study-set-grid" id="study-set-grid" role="group" aria-label="학습할 세트 선택 (Set 01~43)">';
+  html += '<div class="set-grid study-set-grid" id="study-set-grid" role="group" aria-label="학습할 세트 선택 (Set 01~43 · 복습 01~)">';
   html += '<button type="button" class="set-chip v33' + (curSel.mode === 'all' ? ' on' : '') + '" data-action="study-set-filter" data-set="all" id="study-set-chip-all"><span class="sc-no">전체</span><span class="sc-meta">학습함 ' + all.studied + '/' + all.total + '<br>새 ' + all['new'] + ' · 애+모 ' + all.repeat + '</span></button>';
   metas.forEach(function (m, i) {
     const s = stats[i];
     const on = (curSel.mode === 'one' && curSel.one === m.no) || ((curSel.mode === 'many' || curSel.mode === 'range') && curArr && curArr.indexOf(m.no) !== -1);
     html += setChipV33Html(m.no, m, s, { on: on, action: 'study-set-filter', idPrefix: 'study-set-chip-', rec: rec, last: last });
   });
+  /* v3.6.1: Set 43 바로 뒤에 복습 박스(복습 01, 복습 02, …) — 100개씩 자동 생성 */
+  rBoxes.forEach(function (box, i) { html += reviewBoxChipHtml(i + 1, box); });
   html += '</div>';
-  html += '<p class="hint">칩을 누르면 <b>플래시카드·리스트 회독·자동 재생 모두</b> 그 세트로 바뀌어요. 다중·구간·내 동의어 포함은 각 모드의 [세트 선택]에서 그대로 고를 수 있습니다.</p>';
+  html += '<p class="hint">칩을 누르면 <b>해당 세트 플래시카드가 바로 열려요</b> (리스트 회독·자동 재생 세트 범위도 같이 바뀝니다). Set 43 뒤의 <b>복습 01, 02…</b>는 1회독 완료 세트의 모름 단어와 내 동의어·반의어를 100개씩 묶은 자동 박스예요.</p>';
+  html += '<div class="review-mode-row" id="study-review-mode-row"><span class="f-label" style="font-size:.78rem;font-weight:750;color:var(--muted);">복습 박스 대상</span><div class="segmented small" id="study-review-mode" role="group" aria-label="복습 박스 대상">' +
+    '<button type="button" class="' + (rMode === 'unknown' ? 'active' : '') + '" data-action="review-mode" data-mode="unknown" aria-pressed="' + (rMode === 'unknown') + '">모름만</button>' +
+    '<button type="button" class="' + (rMode === 'repeat' ? 'active' : '') + '" data-action="review-mode" data-mode="repeat" aria-pressed="' + (rMode === 'repeat') + '">애매함+모름</button>' +
+    '</div><span class="hint" id="study-review-count" style="margin:0;">완료 세트 모름 + 내 동의어·반의어 = <b>' + rPool.length + '개</b>' + (rBoxes.length ? ' → 복습 01~' + pad2(rBoxes.length) + ' (' + rBoxes.length + '박스)' : ' — 복습할 단어가 없어요') + '</span></div>';
   html += '</div>';
   return html;
 }
@@ -4499,7 +4591,7 @@ function setDirectionToggle() {
 }
 function resetRuntimeState() {
   autoStopHard();
-  fc = { active: false, scope: 'all', baseScope: null, setArr: null, queueMode: 'new_first', onlyNew: false, repeatOnly: false, entries: [], idx: 0, flipped: false, results: [], undoStack: [], done: false };
+  fc = { active: false, scope: 'all', baseScope: null, setArr: null, queueMode: 'new_first', onlyNew: false, includeKnown: false, customLabel: '', repeatOnly: false, entries: [], idx: 0, flipped: false, results: [], undoStack: [], done: false };
   fcMiniReset();
   testState = { phase: 'setup', questions: [], idx: 0, answered: false, selected: null, typed: null, results: [], scope: 'all', setArr: null, queueMode: 'new_first', format: 'mcq', types: [], wanted: 10, maxQ: 0 };
   ui.listPage = 1;
@@ -4988,7 +5080,7 @@ function fcSessionHtml() {
   let html = '<div class="fc-top"><span class="counter">' + (fc.idx + 1) + ' / ' + n + '</span><div class="progress"><div class="progress-bar" style="width:' + pct + '%"></div></div><button type="button" class="btn tiny" data-action="fc-finish">학습 끝내기</button></div>';
   const sessNew = fcRemainingNew().length;
   const sessRepeat = fcRepeatRemaining().length;
-  html += '<div class="fc-mode-note" id="fc-mode-note">' + (fc.repeatOnly ? '🔁 애매함+모름 반복 세션 · ' : ('🃏 ' + esc(QUEUE_MODE_LABEL[fc.queueMode || getQueueMode()] || '') + ' · ')) + esc(setArrLabel(fc.setArr || null)) + ' · 알고 있음 제외 ' + (state.settings.fcExcludeKnown !== false ? 'ON' : 'OFF') + ' · 남은 새 단어 ' + sessNew + '개 · 애매함+모름 ' + sessRepeat + '개</div>';
+  html += '<div class="fc-mode-note" id="fc-mode-note">' + (fc.repeatOnly ? '🔁 애매함+모름 반복 세션 · ' : ('🃏 ' + esc(QUEUE_MODE_LABEL[fc.queueMode || getQueueMode()] || '') + ' · ')) + esc(fc.scope === 'custom' && fc.customLabel ? fc.customLabel : setArrLabel(fc.setArr || null)) + ' · 알고 있음 제외 ' + (state.settings.fcExcludeKnown !== false && !fc.includeKnown ? 'ON' : 'OFF') + ' · 남은 새 단어 ' + sessNew + '개 · 애매함+모름 ' + sessRepeat + '개</div>';
   html += '<div class="flashcard" id="flashcard" data-action="fc-flip" data-side="' + (fc.flipped ? 'back' : 'front') + '" aria-label="플래시카드">' + (fc.flipped ? fcBackHtml(e) : fcFrontHtml(e)) + '</div>';
   html += '<div class="fc-hint">카드를 누르거나 <kbd>Space</kbd>로 뒤집기 · 좌우 스와이프/<kbd>←</kbd><kbd>→</kbd> 이동</div>';
   html += '<div class="fc-controls">';
@@ -5051,7 +5143,7 @@ function fcSummaryHtml() {
   html += '<div class="bad"><b id="fc-sum-unknown">' + unknown + '</b><span>모름</span></div>';
   html += '<div><b id="fc-remain-new">' + remainNew.length + '</b><span>남은 새 단어</span></div>';
   html += '</div>';
-  html += '<div class="fc-mode-note" id="fc-sum-mode">' + esc(QUEUE_MODE_LABEL[fc.queueMode || getQueueMode()] || '') + ' · ' + esc(setArrLabel(fc.setArr || null)) + '</div>';
+  html += '<div class="fc-mode-note" id="fc-sum-mode">' + esc(QUEUE_MODE_LABEL[fc.queueMode || getQueueMode()] || '') + ' · ' + esc(fc.scope === 'custom' && fc.customLabel ? fc.customLabel : setArrLabel(fc.setArr || null)) + '</div>';
   if (remainNew.length === 0) {
     html += '<div class="oneround-box" id="fc-oneround-box">';
     html += '<div class="or-title" id="fc-oneround-title">🎉 1회독 완료! 이제 애매함·모름 ' + remainRepeat.length + '개 복습하기</div>';
@@ -5097,7 +5189,7 @@ function startFlashcard(scope, opts) {
   } else {
     /* v3.1: '알고 있음 제외' 토글 OFF 일 때만 분리 보관 단어를 학습 세션에 포함한다 */
     entries = getStudyEntries(scope, {
-      includeKnown: scope !== 'repeat' && qMode !== 'repeat_only' && state.settings.fcExcludeKnown === false,
+      includeKnown: !!opts.includeKnown || (scope !== 'repeat' && qMode !== 'repeat_only' && state.settings.fcExcludeKnown === false),
       setArr: setArr, queueMode: qMode, onlyNew: !!opts.onlyNew
     });
   }
@@ -5112,6 +5204,8 @@ function startFlashcard(scope, opts) {
     setArr: setArr,
     queueMode: qMode,
     onlyNew: !!opts.onlyNew,
+    includeKnown: !!opts.includeKnown,
+    customLabel: opts.ids ? String(opts.customLabel || '') : '',
     repeatOnly: !!opts.repeat || scope === 'repeat' || qMode === 'repeat_only',
     entries: entries.map(function (e) { return e.id; }),
     idx: 0, flipped: false, results: [], undoStack: [], done: false
@@ -5203,8 +5297,8 @@ function fcRetryUnknown() {
 }
 function fcRestart() {
   if (fc.repeatOnly && fc.scope !== 'custom') { startRepeatFlashcard(fc.baseScope || fc.scope || 'all', fc.setArr || null); return; }
-  if (fc.scope === 'custom') startFlashcard(null, { ids: fc.entries.slice(), repeat: !!fc.repeatOnly, baseScope: fc.baseScope || null, setArr: fc.setArr || null });
-  else startFlashcard(fc.scope || 'all', { setArr: fc.setArr || null, queueMode: fc.queueMode === 'repeat_only' ? 'new_first' : (fc.queueMode || getQueueMode()) });
+  if (fc.scope === 'custom') startFlashcard(null, { ids: fc.entries.slice(), repeat: !!fc.repeatOnly, baseScope: fc.baseScope || null, setArr: fc.setArr || null, customLabel: fc.customLabel || '' });
+  else startFlashcard(fc.scope || 'all', { setArr: fc.setArr || null, queueMode: fc.queueMode === 'repeat_only' ? 'new_first' : (fc.queueMode || getQueueMode()), includeKnown: !!fc.includeKnown });
 }
 /* v3.1: 현재 세션 범위에서 '애매함+모름'으로 남아 있는(반복 대상) 단어 */
 function fcRepeatRemaining() {
@@ -6477,7 +6571,45 @@ async function handleActionClick(e) {
         else if (n) { sel.mode = 'one'; sel.one = n; }
       });
       saveState();
+      if (sv === 'all' || !n) { renderStudyPanelOnly(); return; }
+      /* v3.6.1: 세트 박스 원터치 — 해당 세트 플래시카드 학습 화면을 바로 연다 ('전체'는 범위만 바꾸고 열지 않는다) */
+      if (ui.studyMode !== 'flashcard') ui.studyMode = 'flashcard';
+      const qOpts = { setArr: [n], queueMode: 'new_first', onlyNew: false };
+      /* 완전 암기(mastered)뿐이라 학습 대상이 정말 0개인 세트는 안내만 하고 설정 화면을 유지 */
+      if (!getStudyEntries('all', Object.assign({ includeKnown: true }, qOpts)).length) {
+        renderStudyPanelOnly();
+        toast(setLabel(n) + '은(는) 완전 암기로 처리되어 학습할 단어가 없습니다. [단어장]에서 완전 암기를 해제하면 다시 학습할 수 있어요.');
+        return;
+      }
+      /* '알고 있음 제외' 때문에 대상이 0개가 되는 세트(모두 분리 보관)는 분리 보관 단어까지 포함해 한 번 더 시도 */
+      if (!getStudyEntries('all', Object.assign({ includeKnown: false }, qOpts)).length) qOpts.includeKnown = true;
+      if (!startFlashcard('all', qOpts)) {
+        renderStudyPanelOnly();
+        toast(setLabel(n) + '은(는) 학습할 단어가 없습니다.');
+      }
+      return;
+    }
+    /* --- v3.6.1: 복습 박스(복습 01, 복습 02, …) 바로 열기 · 대상 토글 · 빠른 점프 --- */
+    case 'review-box-open': {
+      const rno = parseInt(el.dataset.box, 10) || 0;
+      const rIds = reviewBoxEntries(rno).map(function (e) { return e.id; });
+      if (!rIds.length) { toast('복습할 단어가 없습니다.'); return; }
+      startFlashcard(null, { ids: rIds, customLabel: reviewLabel(rno) });
+      return;
+    }
+    case 'review-mode': {
+      state.settings.reviewMode = el.dataset.mode === 'repeat' ? 'repeat' : 'unknown';
+      saveState();
       renderStudyPanelOnly();
+      return;
+    }
+    case 'study-jump-review': {
+      const rg = $('#study-set-grid'), rc = $('#study-review-chip-1');
+      if (rg && rc) {
+        rg.scrollTop = Math.max(0, rc.offsetTop - 4);
+        rc.classList.add('review-flash');
+        setTimeout(function () { rc.classList.remove('review-flash'); }, 1200);
+      }
       return;
     }
     case 'study-continue-set': {
@@ -7053,7 +7185,7 @@ async function init() {
 
   /* 확장 훅 및 검증용 공개 핸들 (전역) */
   window.VocabApp = {
-    version: '3.6',
+    version: '3.6.1',
     hooks: {
       /* [PWA 훅] manifest.json · sw.js 연결 지점 (2단계에서 enablePWA 내부 구현) */
       pwa: { manifestPath: 'manifest.json', serviceWorkerPath: 'sw.js', enable: enablePWAHook },
@@ -7150,6 +7282,11 @@ async function init() {
     fcBack36: {
       extraMeaningOf: extraMeaningOf, extraLookup: extraMeaningLookup, extraCount: extraMeaningsCount,
       extraDict: EXTRA_DICT, extraMeta: EXTRA_MEANINGS_META, packLength: EXTRA_MEANINGS_PACK.length
+    },
+    /* v3.6.1 확장 핸들: 복습 박스(복습 01, 02, …) — 완료 세트 모름 + 내 동의어·반의어 100개씩 */
+    review361: {
+      boxSize: REVIEW_BOX_SIZE, mode: reviewMode, pool: reviewPoolEntries, boxes: reviewBoxes, boxEntries: reviewBoxEntries, label: reviewLabel,
+      completedSetFlags: completedSetFlags, orderedMine: mineOrderedEntries
     },
     /* v3.3 확장 핸들: 동의어·반의어 칩 체크/추가 · 내 동의어·반의어 · 학습 탭 세트 칩 · 마지막 학습 세트 */
     mine33: {

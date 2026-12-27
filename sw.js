@@ -1,7 +1,7 @@
-/* 영단어 암기장 4,294 서비스 워커 (v3.6) — 인터넷이 연결돼 있으면 항상 네트워크에서 최신 index.html을 먼저 받고(네트워크 우선),
+/* 영단어 암기장 4,294 서비스 워커 (v3.6.1) — 인터넷이 연결돼 있으면 항상 네트워크에서 최신 index.html을 먼저 받고(네트워크 우선),
    인터넷이 없을 때만 저장본으로 실행합니다.
-   index.html을 고쳐서 다시 올릴 때는 아래 CACHE 이름의 버전 숫자를 올려 주세요(예: v3.6.1). */
-const CACHE = 'vocab-4294-v3.6.0';
+   index.html을 고쳐서 다시 올릴 때는 아래 CACHE 이름의 버전 숫자를 올려 주세요(예: v3.6.2). */
+const CACHE = 'vocab-4294-v3.6.2';
 const ASSETS = [
   './',
   './index.html',
@@ -17,7 +17,11 @@ self.addEventListener('install', event => {
   self.skipWaiting();
   event.waitUntil(
     caches.open(CACHE)
-      .then(cache => cache.addAll(ASSETS.map(url => new Request(url, { cache: 'reload' }))))
+      .then(cache => Promise.allSettled(
+        ASSETS.map(url => fetch(new Request(url, { cache: 'reload' }))
+          .then(res => res.ok ? cache.put(url, res) : null)
+          .catch(() => null))
+      ))
       .then(() => self.skipWaiting())
   );
 });
