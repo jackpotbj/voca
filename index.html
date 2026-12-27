@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#2563eb">
-<meta name="description" content="9급 공무원 영단어·숙어 올인원 암기장 (v3.6.1) - 4,294 어휘(단어 3,758 + 숙어 536, Set 01~43 빈도순)·기출 examHits 메타데이터·★ 기출 출제 어휘 강조·43개 세트 새 단어 우선 학습 큐·보카 4지선다 8종(영↔한·동의어·반의어·예문 빈칸·혼동·다의어·랜덤 믹스)·혼동 어휘 비교·A4 시험지 인쇄·학습 대시보드·동의어/반의어 칩 원탭 체크(☐/☑)·내 동의어·반의어·학습 탭 Set 칩 그리드·플래시카드 뒷면 기출/모의고사 좌우 2단 패널·미니 문제 보기 ☐/☑ 체크·보기 뜻 확인(뜻 보기 토글)·동의어·반의어 3,623개 전체 한국어 뜻 사전 내장, 외부 요청 없이 오프라인으로 동작하는 단일 HTML 학습 앱">
+<meta name="description" content="9급 공무원 영단어·숙어 올인원 암기장 (v3.6.2) - 4,294 어휘(단어 3,758 + 숙어 536, Set 01~43 빈도순)·기출 examHits 메타데이터·★ 기출 출제 어휘 강조·43개 세트 새 단어 우선 학습 큐·보카 4지선다 8종(영↔한·동의어·반의어·예문 빈칸·혼동·다의어·랜덤 믹스)·혼동 어휘 비교·A4 시험지 인쇄·학습 대시보드·동의어/반의어 칩 원탭 체크(☐/☑)·내 동의어·반의어·학습 탭 Set 칩 그리드·플래시카드 뒷면 기출/모의고사 좌우 2단 패널·미니 문제 보기 ☐/☑ 체크·보기 뜻 확인(뜻 보기 토글)·동의어·반의어 3,623개 전체 한국어 뜻 사전 내장, 외부 요청 없이 오프라인으로 동작하는 단일 HTML 학습 앱">
 <title>9급 공무원 영단어·숙어 올인원 암기장</title>
 <!--
   [PWA 훅] 3단계: http/https 배포(PWA ZIP)에서만 JS(enablePWAHook)가 manifest.json 연결·sw.js 등록을 동적으로 수행한다.
@@ -57,9 +57,9 @@ html[data-theme="dark"] {
   --surface: #171c26;
   --surface-2: #1f2634;
   --surface-3: #283143;
-  --text: #e8ecf4;
-  --muted: #9ba5b8;
-  --border: #2c3547;
+  --text: #f3f6fb;          /* v3.6.2: 거의 순백에 가까운 선명한 본문색 */
+  --muted: #cbd5e1;         /* v3.6.2: 흐린 회색 → 밝은 회색 (배경 대비 8~12:1, WCAG AA/AAA) */
+  --border: #3c4a63;        /* v3.6.2: 카드·버튼·칩 경계 또렷하게 */
   --primary: #6ea8fe;
   --primary-strong: #8ab8ff;
   --primary-weak: #1a2a48;
@@ -1105,6 +1105,23 @@ html[data-theme="dark"] .fc-quiz.is-exam .fc-quiz-title { color: #ffe57f; }
   .fc-back-side { border-left: 1px solid var(--border); padding-left: 1rem; }
 }
 
+/* ===== [v3.6.2: 플래시카드 학습 중 상단 숨김 — 집중 모드(body.fc-focus)] =====
+   syncFcSessionClass() 가 ui.tab==='study' && ui.studyMode==='flashcard' && fc.active && !fc.done 일 때만 body.fc-focus 를 붙인다.
+   세션 중에는 앱 헤더 · '학습' 제목 · ①~④ 모드 탭 바 · 빈 세트 개요를 숨기고 진행 바(5 / 82)와 [학습 끝내기]가 화면 맨 위에 오도록 한다.
+   노치·상태바 안전영역(--safe-top)은 그대로 확보한다.
+   완료 화면(fc.done) · '학습 끝내기' · 설정 화면 · 다른 탭 이동 시 클래스가 떨어져 원래 화면으로 돌아온다. */
+body.fc-focus .app-header { display: none; }
+body.fc-focus #view-root > .section-head,
+body.fc-focus #view-root > .segmented.four,
+body.fc-focus #study-overview-region { display: none; }
+body.fc-focus .view-root { padding-top: calc(var(--safe-top) + 0.3rem); }
+body.fc-focus #study-panel { margin-top: 0; }
+@media (min-width: 900px) {
+  /* 태블릿 가로·PC: 넓은 폭·뒷면 좌우 2단(body.fc-session)은 그대로 두고 상단만 걷어 낸다 */
+  body.fc-focus .view-root { max-width: 1180px; padding-top: calc(var(--safe-top) + 0.35rem); }
+  body.fc-focus #study-panel { margin-top: 0; }
+}
+
 /* ===== [v3.5: 미니 문제 보기 ☐/☑ 체크 버튼 · 보기 뜻 보조 줄 · 👁 뜻 보기 토글] ===== */
 .fc-quiz-head-actions { display: inline-flex; align-items: center; justify-content: flex-end; gap: 0.3rem; flex-wrap: wrap; }
 .btn.tiny.fc-quiz-meanings { white-space: nowrap; }
@@ -1125,6 +1142,21 @@ html[data-theme="dark"] .fc-quiz.is-exam .fc-quiz-title { color: #ffe57f; }
 .fc-opt-meaning.is-missing .fom-text { color: var(--muted); font-weight: 600; }
 .fc-quiz[data-answered="1"] { gap: 0.2rem; }
 
+/* ===== [v3.6.2: 미니 문제 보기 글씨 키우기 + 답변 후 선명한 대비] =====
+   - 보기(1~4) 본문: 390px 폰에서 읽기 편하게 1.05rem / 750 / line-height 1.35, 번호 원도 함께 키움
+   - 보기 아래 '뜻' 보조 줄: 0.88rem / line-height 1.4
+   - 답변 후 button:disabled 전역 opacity 0.48 때문에 보기·정답이 흐려지던 문제를 덮어쓴다:
+     정답(초록)·오답 선택(빨강)은 opacity 1, 나머지 미선택 보기도 opacity 0.92 + 본문 색(var(--text))으로 읽기 편하게 유지 */
+.fc-opt { align-items: center; gap: 0.5rem; min-height: 44px; padding: 0.42rem 0.55rem; font-size: 1.05rem; font-weight: 750; line-height: 1.35; }
+.fc-opt .opt-num { width: 1.55rem; height: 1.55rem; font-size: 0.88rem; line-height: 1; }
+.fc-opt .opt-text { min-width: 0; overflow-wrap: anywhere; }
+.fc-opt-cell { gap: 0.16rem; }
+.fc-quiz-options { gap: 0.42rem; }
+.fc-opt-meaning { gap: 0.35rem; padding: 0.08rem 0.15rem 0.1rem 0.3rem; font-size: 0.88rem; font-weight: 650; line-height: 1.4; }
+.fc-opt-meaning .fom-label { font-size: 0.74rem; }
+.fc-quiz[data-answered="1"] .fc-opt:disabled { opacity: 1; cursor: default; }
+.fc-quiz[data-answered="1"] .fc-opt:not(.correct):not(.wrong) { opacity: 0.92; color: var(--text); }
+
 /* ===== [v3.4.1: 상단 버전 배지 v3.4.1] ===== */
 .ver-badge {
   display: inline-flex; align-items: center; justify-content: center;
@@ -1142,6 +1174,82 @@ html[data-theme="dark"] .fc-quiz.is-exam .fc-quiz-title { color: #ffe57f; }
   .brand-title { font-size: 1rem; }
   .ver-badge { font-size: 0.64rem; margin-left: 0.25rem; }
 }
+
+/* ===== [v3.6.2: 모바일·다크모드 전체 가독성 개선] =====
+   사용자 피드백 "전체적으로 폰에서 보기에 흐리고 작아서 가독성이 안 좋아" 반영.
+   - 다크모드 토큰(--text #f3f6fb · --muted #cbd5e1 · --border #3c4a63)은 html[data-theme="dark"] 에서 상향
+   - 폰(390px)에서 작게 보이던 본문·뜻·예문·해석·동의어/반의어 칩·배지·진행 줄·세트 박스 메타·하단 내비를 1단계씩 키움
+   - opacity 로 글씨를 흐리게 죽이던 규칙(.vitem.is-mastered/.is-known · .fc-flip-note · 복습 박스 메타 등)을 1 로 */
+/* 공통 글씨·배지 */
+.hint { font-size: 0.86rem; line-height: 1.55; }
+.badge { font-size: 0.76rem; font-weight: 750; }
+.type-badge, .day-badge, .dir-badge { font-size: 0.78rem; font-weight: 750; }
+.btn.tiny { font-size: 0.84rem; }
+.mini-btn { font-size: 0.8rem; }
+.segmented button { font-size: 0.88rem; }
+.segmented.four button { font-size: 0.84rem; }
+.check-row { font-size: 0.92rem; }
+.brand-sub { font-size: 0.8rem; }
+.input { font-size: 0.95rem; }
+/* 하단 내비 */
+.nav-btn, .nav-btn span { font-size: 0.74rem; font-weight: 700; }
+.nav-btn > :first-child { filter: grayscale(0.35); opacity: 0.92; }
+/* 플래시카드 앞/뒷면 — 뜻·다의어·예문·해석·해설·배지·진행 줄 */
+.counter { font-size: 0.92rem; font-weight: 800; color: var(--text); }
+.fc-badges { gap: 0.35rem; }
+.fc-sub { font-size: 0.94rem; }
+.fc-main.small { font-size: 1.32rem; }
+.fc-answer { font-size: 1.78rem; }
+.fc-details { font-size: 0.96rem; gap: 0.4rem; margin-top: 0.7rem; }
+.drow { line-height: 1.5; }
+.dlabel { font-size: 0.8rem; padding: 0.06rem 0.42rem; margin-top: 0.12rem; color: var(--text); }
+.fc-meta { font-size: 0.84rem; }
+.memo-box { font-size: 0.92rem; }
+.sent-block { font-size: 0.96rem; }
+.sent-text { font-size: 1rem; line-height: 1.6; }
+.sent-ko { font-size: 0.95rem; line-height: 1.55; }
+.sent-source { font-size: 0.8rem; }
+.fc-mode-note { font-size: 0.86rem; font-weight: 700; line-height: 1.5; }
+.fc-hint { font-size: 0.82rem; }
+.fc-flip-note { font-size: 0.8rem; opacity: 1; }
+/* 동의어·반의어 칩 (☐/☑ 포함) */
+.chip { font-size: 0.88rem; }
+.chip-tapable { font-size: 0.9rem; font-weight: 700; min-height: 40px; padding: 0.36rem 0.6rem; }
+.chip-tapable .chip-badge { font-size: 0.72rem; }
+.chip-tapable .chip-check { color: var(--text); }
+.chip.exam-answer { font-size: calc(0.88rem * 1.2); }
+.chip.chip-tapable.exam-answer { font-size: calc(0.9rem * 1.2); }
+.chip.chip-tapable.exam-answer .chip-badge { font-size: 0.68rem; }
+/* 미니 문제 — 보기 1.08rem · 뜻 줄 0.9rem · 답변 후에도 선명 */
+.fc-quiz-title { font-size: 0.94rem; }
+.fc-quiz-instruction { font-size: 0.86rem; }
+.fc-quiz-prompt { font-size: 1.04rem; }
+.fc-quiz-prompt .q-meaning { font-size: 1.08rem; }
+.fc-quiz-prompt .q-sub { font-size: 0.82rem; }
+.fc-quiz-prompt .sent-block { font-size: 0.94rem; }
+.fc-opt { font-size: 1.08rem; font-weight: 750; }
+.fc-opt-meaning { font-size: 0.9rem; }
+.fc-opt-meaning .fom-label { font-size: 0.76rem; }
+.fc-quiz-feedback { font-size: 0.88rem; }
+.fc-quiz-feedback .qf-note { font-size: 0.8rem; }
+/* 세트·복습 박스 */
+.study-set-grid { max-height: 20.75rem; }   /* v3.6.2: 글씨를 키워도 390px에서 전체+Set 01~11(4행)이 잘림 없이 보이게 */
+.set-chip .sc-no { font-size: 0.88rem; }
+.set-chip .sc-meta { font-size: 0.68rem; font-weight: 650; }
+.sc-flag { font-size: 0.62rem; }
+.set-chip.v33.review-chip .sc-meta { opacity: 1; }
+.study-now-why { font-size: 0.86rem; }
+.set-status-line { font-size: 0.84rem; }
+/* 단어장 목록 · 홈 — 흐리게 죽이던 opacity 제거 */
+.vitem-title { font-size: 1.06rem; }
+.vitem-meaning { font-size: 0.95rem; }
+.vitem.is-mastered, .vitem.is-known { opacity: 1; }
+.today-line { font-size: 0.88rem; }
+.stat span { font-size: 0.76rem; }
+.quick-btn { font-size: 0.92rem; }
+.quick-btn .q-sub { font-size: 0.78rem; }
+.hero-eyebrow, .hero-sub { opacity: 1; }
+.mine-kind-seg .mk-cnt { opacity: 1; }
 </style>
 </head>
 <body>
@@ -1150,7 +1258,7 @@ html[data-theme="dark"] .fc-quiz.is-exam .fc-quiz-title { color: #ffe57f; }
     <div class="brand">
       <span class="brand-ico" aria-hidden="true">📚</span>
       <div>
-        <div class="brand-title">9급 공무원 영단어·숙어 올인원 암기장 <span class="ver-badge" id="app-ver-badge" data-app-version="3.6.1" aria-label="현재 버전 3.6.1" title="현재 버전 v3.6.1">v3.6.1</span></div>
+        <div class="brand-title">9급 공무원 영단어·숙어 올인원 암기장 <span class="ver-badge" id="app-ver-badge" data-app-version="3.6.2" aria-label="현재 버전 3.6.2" title="현재 버전 v3.6.2">v3.6.2</span></div>
         <div class="brand-sub">외부 요청 0 · 오프라인 · 4,294 어휘(단어 3,758 + 숙어 536 · Set 01~43 빈도순) · ★기출 출제 어휘 · 새 단어 우선 · 보카 8종 퀴즈 · 동의어·반의어 칩 ☐/☑ · 뒷면 기출·모의고사</div>
       </div>
     </div>
@@ -3802,7 +3910,7 @@ function settingsHtml() {
   html += '<div><button type="button" class="btn danger small" data-action="data-reset">전체 데이터 초기화</button></div>';
   html += '</section>';
 
-  html += '<p class="hint" style="text-align:center;">9급 공무원 영단어·숙어 올인원 암기장 · v3.6.1 · 4,294 어휘 · Set 01~43 빈도순 · 기출 examHits · 새 단어 우선 학습 큐 · 동의어·반의어 칩 ☐/☑ 체크 · 내 동의어·반의어 · 학습 탭 세트 칩 · 뒷면 기출·모의고사 패널 · 미니 문제 보기 ☐/☑ 체크·보기 뜻 확인 · 동의어·반의어 3,623개 뜻 사전 · 단일 HTML 오프라인 앱</p>';
+  html += '<p class="hint" style="text-align:center;">9급 공무원 영단어·숙어 올인원 암기장 · v3.6.2 · 4,294 어휘 · Set 01~43 빈도순 · 기출 examHits · 새 단어 우선 학습 큐 · 동의어·반의어 칩 ☐/☑ 체크 · 내 동의어·반의어 · 학습 탭 세트 칩 · 뒷면 기출·모의고사 패널 · 미니 문제 보기 ☐/☑ 체크·보기 뜻 확인 · 동의어·반의어 3,623개 뜻 사전 · 단일 HTML 오프라인 앱</p>';
   return html;
 }
 
@@ -4746,6 +4854,7 @@ function syncFcSessionClass() {
   const b = document.body;
   if (!b) return;
   b.classList.toggle('fc-session', !!on);
+  b.classList.toggle('fc-focus', !!on);   /* v3.6.2: 플래시카드 학습 중 상단(앱 헤더·'학습' 제목·①~④ 모드 탭 바) 숨김 — 완료·끝내기·다른 탭 이동 시 자동 해제 */
   b.classList.toggle('fc-flipped', !!(on && fc.flipped));
 }
 function fcMiniHash(str) {
@@ -7185,7 +7294,7 @@ async function init() {
 
   /* 확장 훅 및 검증용 공개 핸들 (전역) */
   window.VocabApp = {
-    version: '3.6.1',
+    version: '3.6.2',
     hooks: {
       /* [PWA 훅] manifest.json · sw.js 연결 지점 (2단계에서 enablePWA 내부 구현) */
       pwa: { manifestPath: 'manifest.json', serviceWorkerPath: 'sw.js', enable: enablePWAHook },
